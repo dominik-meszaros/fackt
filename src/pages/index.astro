@@ -23,6 +23,7 @@ import StartLine from '../components/home/StartLine.astro';
 import PhoneBar from '../components/home/PhoneBar.astro';
 import ProofRow from '../components/home/ProofRow.astro';
 import EndCta from '../components/home/EndCta.astro';
+import Standing from '../components/home/Standing.astro';
 
 import { publishedPosts } from '../data/blog';
 const hasNotes = (await publishedPosts()).length > 0;
@@ -52,6 +53,7 @@ const schema = faqLd.length ? [{ '@context': 'https://schema.org', '@type': 'FAQ
       <Step />
       <Apps apps={all.filter((p) => p.ownApp)} />
       <ProofRow variant="c" />
+      <Standing />
       <Step />
       <Proof videos={videos} reviews={reviews} />
       <Step />

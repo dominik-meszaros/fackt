@@ -1,0 +1,236 @@
+---
+// "Most fall. Ours stay standing." Dark WebGL domino section (concept D2, chosen Nov 2026).
+// three.js is only downloaded when the section gets near the viewport, so it costs nothing above the fold.
+// Desktop: isometric row, the camera follows the falling chain until the lit white run catches it.
+// Phone: the row runs up the screen and the copy sits above the scene.
+---
+<section class="st" aria-labelledby="st-h">
+  <div class="in">
+    <div class="copy">
+      <span class="eb">The track record</span>
+      <h2 id="st-h"><span class="dim">Most fall.</span> <em>Ours stay standing.</em></h2>
+      <p>Every startup we have designed for is still standing and growing.</p>
+      <a class="lnk" href="#work" data-journey="Home: standing see work">See the work <i aria-hidden="true">&#8594;</i></a>
+    </div>
+  </div>
+  <div class="cv" data-st aria-hidden="true">
+    <button class="rp" type="button" tabindex="-1" hidden>Replay</button>
+  </div>
+</section>
+
+<style>
+  .st { position: relative; background: #0d0d0c; color: #f2f2f0; overflow: hidden; }
+  .in { position: absolute; inset: 0 0 auto; z-index: 2; pointer-events: none; }
+  .copy { width: min(1120px, 100% - 32px); margin-inline: auto; padding-top: 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 1120px; }
+  .eb { font-size: 12.5px; color: #8a8a85; }
+  h2 { margin: 0; font-family: var(--m-serif); font-weight: 400; font-size: clamp(40px, 5.2vw, 68px); line-height: .98; letter-spacing: -.02em; max-width: 9.5em; }
+  h2 .dim { display: block; color: #6f6f69; }
+  h2 em { display: block; font-style: italic; color: #fff; }
+  p { margin: 4px 0 0; max-width: 30ch; color: #a8a8a2; font-size: 15px; line-height: 1.5; }
+  .lnk { pointer-events: auto; margin-top: 6px; color: #f2f2f0; font-size: 14px; text-decoration: none; border-bottom: 1px solid #55554f; padding-bottom: 2px; transition: border-color .2s; }
+  .lnk:hover { border-color: #f2f2f0; }
+  .lnk i { font-style: normal; display: inline-block; transition: transform .2s; }
+  .lnk:hover i { transform: translateX(3px); }
+  .lnk:focus-visible { outline: 2px solid #f2f2f0; outline-offset: 3px; }
+  .cv { position: relative; height: clamp(520px, 50vw, 660px); }
+  .cv :global(canvas) { display: block; width: 100%; height: 100%; }
+  .rp { position: absolute; right: 20px; bottom: 18px; z-index: 3; font: 500 12.5px var(--m-sans, inherit); color: #8a8a85; background: none; border: 0; padding: 6px 0; cursor: pointer; }
+  .rp:hover { color: #f2f2f0; }
+  @media (max-width: 760px) {
+    .in { position: relative; }
+    .copy { padding-top: 48px; gap: 12px; }
+    h2 { font-size: 44px; }
+    .cv { height: 460px; }
+    .cv::before { content: ''; position: absolute; inset: 0 0 auto; height: 90px; z-index: 1; background: linear-gradient(#0d0d0c, rgba(13, 13, 12, 0)); pointer-events: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-st]');
+  if (root) {
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let booted = false;
+    const near = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting) || booted) return;
+      booted = true; near.disconnect();
+      import('three').then((THREE) => boot(THREE, root, RM)).catch(() => {});
+    }, { rootMargin: '600px 0px' });
+    near.observe(root);
+  }
+
+  function boot(THREE: typeof import('three'), el: HTMLElement, RM: boolean) {
+    try { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return; } catch { return; }
+    const HALF = Math.PI / 2, S = 1.15, H = 2.2, T = 0.36, W = 1.1, K = 22;
+    const LAY: Record<number, number[][]> = { 0: [], 1: [[0, 0]], 2: [[-1, 1], [1, -1]], 3: [[-1, 1], [0, 0], [1, -1]], 4: [[-1, -1], [-1, 1], [1, -1], [1, 1]], 5: [[-1, -1], [-1, 1], [0, 0], [1, -1], [1, 1]], 6: [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]] };
+    const SEEDS = [13, 40, 22, 5, 33, 47, 9, 26, 38, 16, 44, 3, 29, 11, 46, 20, 35, 8, 24, 41, 2, 31, 18, 45, 6, 27, 37, 14, 43, 0, 32];
+    const boxGeo = new THREE.BoxGeometry(T, H, W), edgeGeo = new THREE.EdgesGeometry(boxGeo);
+    const pipGeo = new THREE.CircleGeometry(0.075, 20), barGeo = new THREE.BoxGeometry(0.01, 0.035, W * 0.78);
+    type Mat = { body: THREE.Material; edge: THREE.LineBasicMaterial; pip: THREE.Material };
+    type D = { x: number; a: number; w: number; fixed: boolean; wob: number; wv: number; hit: boolean; g: THREE.Group };
+
+    function domino(m: Mat, seed: number) {
+      const g = new THREE.Group();
+      const b = new THREE.Mesh(boxGeo, m.body); b.position.set(-T / 2, H / 2, 0); b.castShadow = b.receiveShadow = true; g.add(b);
+      const e = new THREE.LineSegments(edgeGeo, m.edge); e.position.copy(b.position); g.add(e);
+      const bar = new THREE.Mesh(barGeo, m.pip); bar.position.set(-T - 0.004, H / 2, 0); g.add(bar);
+      [seed % 7, Math.floor(seed / 7) % 7].forEach((n, hi) => {
+        const cy = hi ? H * 0.75 : H * 0.25;
+        LAY[n].forEach(([u, v]) => { const p = new THREE.Mesh(pipGeo, m.pip); p.rotation.y = -HALF; p.position.set(-T - 0.004, cy + v * 0.28, u * 0.28); g.add(p); });
+      });
+      return g;
+    }
+    // Max tilt of d before its top edge touches the back face of n (tilted b).
+    function lim(d: D, n: D | undefined, b: number) {
+      if (!n) return HALF;
+      const cb = Math.cos(b), sb = Math.sin(b);
+      const f = (a: number) => (d.x + H * Math.sin(a) - n.x) * cb - H * Math.cos(a) * sb + T;
+      if (f(HALF) < 0) return HALF;
+      if (f(0) >= 0) return 0;
+      let lo = 0, hi = HALF;
+      for (let k = 0; k < 26; k++) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; }
+      return lo;
+    }
+    const tilt = (n: D) => (n.fixed ? n.wob : n.a);
+    function step(ds: D[], dt: number, onHit?: (j: number, w: number) => void) {
+      for (const d of ds) {
+        if (d.fixed) { const acc = -150 * d.wob - 8 * d.wv; d.wv += acc * dt; d.wob += d.wv * dt; continue; }
+        if (d.a > 0) { d.w += K * Math.sin(d.a) * dt; d.a += d.w * dt; if (d.a >= HALF) { d.a = HALF; d.w = 0; } }
+      }
+      for (let i = 0; i < ds.length - 1; i++) {
+        const d = ds[i], n = ds[i + 1];
+        if (d.fixed || d.a <= 0 || d.a <= lim(d, n, tilt(n))) continue;
+        if (n.fixed) {
+          if (!n.hit && d.w > 0.05) { n.hit = true; onHit?.(i + 1, d.w); }
+          d.a = lim(d, n, tilt(n)); d.w = 0;
+        } else {
+          if (lim(d, n, HALF) < d.a) n.a = HALF;
+          else { let lo = n.a, hi = HALF; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (lim(d, n, m) >= d.a) hi = m; else lo = m; } n.a = Math.max(n.a, hi); }
+          n.w = Math.max(n.w, d.w * 0.88); d.w = Math.min(d.w, n.w);
+          d.a = Math.min(d.a, lim(d, n, n.a));
+        }
+      }
+      for (let i = ds.length - 2; i >= 0; i--) {
+        const d = ds[i], n = ds[i + 1]; if (d.fixed) continue;
+        const L = lim(d, n, tilt(n)); if (d.a > L) { d.a = L; d.w = Math.min(d.w, n.fixed ? 0 : n.w); }
+      }
+    }
+    const pose = (ds: D[]) => { for (const d of ds) { d.g.position.x = d.x; d.g.rotation.z = -(d.fixed ? d.wob : d.a); } };
+
+    const r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
+    (r as any).useLegacyLights = true;
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    r.setClearColor(0x0d0d0c, 1);
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+    el.prepend(r.domElement);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x0d0d0c, 30, 60);
+    const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
+    scene.add(new THREE.HemisphereLight(0x8c8c88, 0x0d0d0c, 0.32));
+    const key = new THREE.DirectionalLight(0xffffff, 0.22); key.position.set(-10, 14, 10); scene.add(key);
+    const grey: Mat = { body: new THREE.MeshStandardMaterial({ color: 0x2e2e2c, roughness: 0.9 }), edge: new THREE.LineBasicMaterial({ color: 0x56564f }), pip: new THREE.MeshBasicMaterial({ color: 0x5e5e59 }) };
+    const whiteBody = new THREE.MeshStandardMaterial({ color: 0xf1f0ec, roughness: 0.5, emissive: 0x1d1d1b });
+    const white: Mat = { body: whiteBody, edge: new THREE.LineBasicMaterial({ color: 0xa9a9a3 }), pip: new THREE.MeshBasicMaterial({ color: 0x111111 }) };
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x151514, roughness: 1 }));
+    ground.rotation.x = -HALF; ground.receiveShadow = true; scene.add(ground);
+
+    const NG = 14, NW = 6, NF = 9, ds: D[] = [], fallen: D[] = [];
+    const mk = (m: Mat, seed: number, x: number, fixed: boolean): D => { const g = domino(m, seed); scene.add(g); return { x, a: 0, w: 0, fixed, wob: 0, wv: 0, hit: false, g }; };
+    let x = 0, si = 0;
+    for (let i = 0; i < NG; i++) { ds.push(mk(grey, SEEDS[si++], x, false)); x += S; }
+    x += 0.15; const w0 = x;
+    for (let i = 0; i < NW; i++) { ds.push(mk(white, SEEDS[si++], x, true)); if (i < NW - 1) x += S; }
+    const whiteMid = (w0 + x) / 2 - T / 2;
+    x += 2.4;
+    for (let i = 0; i < NF; i++) { fallen.push(mk(grey, SEEDS[si++ % SEEDS.length], x, false)); x += S; }
+    fallen[0].a = 0.2; for (let k = 0; k < 2400; k++) step(fallen, 1 / 240); pose(fallen);
+
+    const spot = new THREE.SpotLight(0xffffff, 1.5, 40, 0.5, 0.7, 1.2);
+    spot.position.set(whiteMid - 2, 11, 6); spot.target.position.set(whiteMid, 0, 0);
+    spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.0006;
+    scene.add(spot, spot.target);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.35);
+    fill.castShadow = true; fill.shadow.mapSize.set(2048, 2048); fill.shadow.bias = -0.0006;
+    Object.assign(fill.shadow.camera, { left: -25, right: 25, top: 14, bottom: -14, near: 1, far: 70 });
+    scene.add(fill, fill.target);
+
+    // Desktop looks across the row; phone looks down it so the row climbs the screen.
+    const OFF_D = new THREE.Vector3(-9, 8.5, 12), OFF_M = new THREE.Vector3(-11, 10, 7.5);
+    let off = OFF_D, mobile = false;
+    let xStart = 6.2, xEnd = whiteMid + 2.2, tgY = 1.6;
+    let camX = xStart, t = 0, running = false, hit = false, pulse = 0;
+    let timers: { at: number; f: () => void }[] = [];
+
+    function onHit(j: number, w: number) {
+      hit = true; pulse = 1;
+      for (let k = 0; k < NW; k++) { const idx = j + k, amp = Math.min(w, 7) * 0.045 * Math.pow(0.55, k); timers.push({ at: t + k * 0.06, f: () => { ds[idx].wv += amp; } }); }
+    }
+    function place() {
+      const tg = new THREE.Vector3(camX, tgY, 0);
+      cam.position.copy(tg).add(off); cam.lookAt(tg);
+      fill.position.set(camX - 8, 12, 8); fill.target.position.set(camX + 2, 0, 0);
+    }
+    function reset() {
+      for (const d of ds) { d.a = 0; d.w = 0; d.wob = 0; d.wv = 0; d.hit = false; }
+      timers = []; t = 0; hit = false; pulse = 0; camX = xStart; running = false; pose(ds); place();
+    }
+    function update(dt: number) {
+      if (running) {
+        t += dt;
+        for (let s = 0; s < 6; s++) step(ds, dt / 6, onHit);
+        timers = timers.filter((x) => { if (t >= x.at) { x.f(); return false; } return true; });
+        pose(ds);
+      }
+      let front = 0; for (const d of ds) if (!d.fixed && d.a > 0.05) front = d.x;
+      const done = hit || front >= ds[NG - 1].x - 0.01;
+      const want = done ? xEnd : Math.min(xEnd, Math.max(xStart, front + (mobile ? 2 : 3.2)));
+      camX += (want - camX) * Math.min(1, dt * (done ? 1.4 : 2.2));
+      pulse = Math.max(0, pulse - dt * 0.9);
+      spot.intensity = 1.5 + pulse * 0.9;
+      whiteBody.emissive.setScalar((0x1d + pulse * 40) / 255);
+      place();
+    }
+    function finish() { ds[0].a = 0.09; ds[0].w = 1.1; running = true; for (let k = 0; k < 900; k++) update(1 / 60); camX = xEnd; place(); }
+    function fit() {
+      const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
+      r.setSize(w, h, false);
+      const a = w / h;
+      mobile = a < 0.95;
+      off = mobile ? OFF_M : OFF_D;
+      // Desktop: leave the left third to the headline. Phone: copy is above, so centre the row.
+      const viewH = mobile ? 12.5 : 9.2;
+      xStart = mobile ? 4.5 : 6.2; xEnd = whiteMid + (mobile ? 0.4 : 2.2); tgY = mobile ? 1.1 : 1.6;
+      cam.left = -viewH * a / 2; cam.right = viewH * a / 2; cam.top = viewH / 2; cam.bottom = -viewH / 2;
+      cam.updateProjectionMatrix();
+      if (!running) camX = xStart;
+      place();
+    }
+
+    const btn = el.querySelector<HTMLButtonElement>('.rp')!;
+    let visible = false, started = false, kickT = 0;
+    function play() {
+      reset(); started = true;
+      if (RM) { finish(); r.render(scene, cam); btn.hidden = true; return; }
+      clearTimeout(kickT); kickT = window.setTimeout(() => { ds[0].a = 0.09; ds[0].w = 1.1; running = true; }, 350);
+      window.setTimeout(() => { btn.hidden = false; }, 4000);
+    }
+    btn.addEventListener('click', play);
+
+    fit(); reset();
+    new ResizeObserver(() => { fit(); r.render(scene, cam); }).observe(el);
+    new IntersectionObserver((es) => es.forEach((e) => {
+      visible = e.isIntersecting;
+      if (e.isIntersecting && e.intersectionRatio >= 0.4 && !started) play();
+    }), { threshold: [0, 0.4] }).observe(el);
+
+    let last = performance.now();
+    const loop = (now: number) => {
+      // Real time, split into small steps, so slow phones still finish on time.
+      let dt = Math.min(0.25, (now - last) / 1000); last = now;
+      if (visible) { if (!RM) while (dt > 0) { const h = Math.min(dt, 1 / 30); update(h); dt -= h; } r.render(scene, cam); }
+      requestAnimationFrame(loop);
+    };
+    r.render(scene, cam);
+    requestAnimationFrame(loop);
+  }
+</script>
