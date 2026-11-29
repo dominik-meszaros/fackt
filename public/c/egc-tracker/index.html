@@ -150,17 +150,17 @@ document.querySelector('#colours .colours').innerHTML=C.map(([n,h,r])=>`<button 
 const toast=document.getElementById('toast');let tt;
 const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200);};
 const save=(blob,name)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);};
-const SALT='bd1df3cc0a5fd2c440ffb7b15ead7750',ITER=250000;let KEY=null,MAP=null;
+const SALT='8441532f313d1386d3ec4114901c04d4',ITER=250000;let KEY=null,MAP=null;
 const hexb=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const MIME={png:'image/png',svg:'image/svg+xml',ttf:'font/ttf',txt:'text/plain'};
 const dec=async(key,url)=>{const r=await fetch(url,{cache:'force-cache'});if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)));};
 const get=async p=>{const d=await dec(KEY,'/c/egc-tracker/f/'+MAP[p]+'.bin');return new Blob([d],{type:MIME[p.split('.').pop()]||'application/octet-stream'});};
 const derive=async pw=>{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:hexb(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);};
 const unlock=async key=>{const m=await dec(key,'/c/egc-tracker/f/map.bin');KEY=key;MAP=JSON.parse(new TextDecoder().decode(m));document.getElementById('gate').remove();document.body.classList.remove('locked');
- try{sessionStorage.setItem('egck',JSON.stringify(Array.from(new Uint8Array(await crypto.subtle.exportKey('raw',key)))));}catch(e){}
+ try{sessionStorage.setItem('egck2',JSON.stringify(Array.from(new Uint8Array(await crypto.subtle.exportKey('raw',key)))));}catch(e){}
  for(const im of document.querySelectorAll('img[data-src]')){get(im.dataset.src).then(b=>{im.src=URL.createObjectURL(b);}).catch(()=>{});}};
 {const w=[];for(let i=0;i<16;i+=2){const a0=(-90+i*22.5)*Math.PI/180,a1=a0+22.5*Math.PI/180,R=i===2?62:46,p=[];for(let k=0;k<=8;k++){const a=a0+(a1-a0)*k/8;p.push((50+R*Math.cos(a)).toFixed(1)+','+(50+R*Math.sin(a)).toFixed(1));}for(let k=8;k>=0;k--){const a=a0+(a1-a0)*k/8;p.push((50+22*Math.cos(a)).toFixed(1)+','+(50+22*Math.sin(a)).toFixed(1));}w.push(`<polygon points="${p.join(' ')}" fill="${i===2?'#0202FF':'#0A0A12'}"/>`);}document.getElementById('mkg').innerHTML=w.join('');}
-(async()=>{try{const raw=sessionStorage.getItem('egck');if(raw){await unlock(await crypto.subtle.importKey('raw',new Uint8Array(JSON.parse(raw)),'AES-GCM',true,['decrypt']));}}catch(e){}})();
+(async()=>{try{const raw=sessionStorage.getItem('egck2');if(raw){await unlock(await crypto.subtle.importKey('raw',new Uint8Array(JSON.parse(raw)),'AES-GCM',true,['decrypt']));}}catch(e){}})();
 document.getElementById('gf').addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('perr');const btn=e.target.querySelector('button');btn.disabled=true;err.textContent='';
  try{await unlock(await derive(document.getElementById('pw').value));}catch(x){err.textContent='That password does not match. Check it and try again.';btn.disabled=false;}});
 document.addEventListener('click',async e=>{
