@@ -2,7 +2,7 @@
 // "How we work" as a corridor: scroll walks the camera through four lit gates and out into the light.
 // Preview only for now (/preview-process). three.js loads when the section gets near the viewport.
 ---
-<section class="cor" id="cor" aria-labelledby="cor-h">
+<section class="cor" id="process" aria-labelledby="cor-h">
   <div class="stick" id="stick">
     <div class="head" id="head"><div class="in">
       <span class="eb">How we work</span>
@@ -48,7 +48,7 @@
 
 <script>
   // @ts-nocheck
-  const sec = document.getElementById('cor');
+  const sec = document.getElementById("process");
   if (sec) {
     const io = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
@@ -65,7 +65,7 @@ const STEPS=[
   ['Every screen, every state','Empty, loading, error and full. All designed, nothing left to guess.'],
   ['Shipped','One clean handoff, and we stay on until it is live.']
 ];
-const stick=document.getElementById('stick'),sec=document.getElementById('cor'),cap=document.getElementById('cap'),capK=document.getElementById('capK'),capH=document.getElementById('capH'),capP=document.getElementById('capP'),dots=[...document.querySelectorAll('#dots i')],head=document.getElementById('head');
+const stick=document.getElementById('stick'),sec=document.getElementById("process"),cap=document.getElementById('cap'),capK=document.getElementById('capK'),capH=document.getElementById('capH'),capP=document.getElementById('capP'),dots=[...document.querySelectorAll('#dots i')],head=document.getElementById('head');
 function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
 if(!hasGL()){stick.insertAdjacentHTML('beforeend','<div class="fallback">This preview needs WebGL.</div>');return}
 try{await document.fonts.load('400 200px Newsreader')}catch(e){}
@@ -122,7 +122,7 @@ function prog(){const rc=sec.getBoundingClientRect();return Math.min(1,Math.max(
 function setStep(k){if(k===cur)return;cur=k;cap.classList.add('out');setTimeout(()=>{capK.textContent=(k+1)+' / 4';capH.textContent=STEPS[k][0];capP.textContent=STEPS[k][1];cap.classList.remove('out')},RM?0:220);dots.forEach((d,i)=>d.classList.toggle('on',i===k))}
 function draw(){
   // Camera path: from in front of gate 1, through each gate, into the light.
-  const startZ=narrow?19:15,stopZ=endZ+9;
+  const startZ=narrow?19:15,stopZ=endZ+13;
   const P=RM?Math.min(p,.9):p;
   const travel=ss(0,.97,P);
   const z=startZ+(stopZ-startZ)*travel;
@@ -132,7 +132,8 @@ function draw(){
   cam.lookAt(sway*.4+smx*.8,2.9-smy*.3,z-10);
   cam.rotation.z+=Math.sin(z*.22)*.015;
   // Which step are we on: nearest gate ahead or just passed.
-  let k=0;gates.forEach((g,i)=>{if(z<g.z-.5)k=i+1});
+  // Even quarters of the scroll, so every step gets the same time on screen.
+  let k=Math.floor(travel*4);
   setStep(Math.min(N-1,k));
   gates.forEach((g,i)=>{
     const dist=z-g.z;           // >0 gate ahead, <0 passed
