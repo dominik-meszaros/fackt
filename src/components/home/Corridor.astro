@@ -1,0 +1,160 @@
+---
+// "How we work" as a corridor: scroll walks the camera through four lit gates and out into the light.
+// Preview only for now (/preview-process). three.js loads when the section gets near the viewport.
+---
+<section class="cor" id="cor" aria-labelledby="cor-h">
+  <div class="stick" id="stick">
+    <div class="head" id="head"><div class="in">
+      <span class="eb">How we work</span>
+      <h2 id="cor-h">Four gates. <em>Then you ship.</em></h2>
+    </div></div>
+    <div class="step"><div class="in">
+      <div class="cap" id="cap"><span class="k" id="capK">1 / 4</span><h3 id="capH">Free audit</h3><p id="capP">We watch real sessions and find exactly where people get stuck.</p></div>
+      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div></div>
+    <div class="fade" id="fade"></div>
+  </div>
+</section>
+
+<style>
+  .cor { position: relative; height: 520vh; background: #0d0d0c; color: #f2f2f0; }
+  .stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .stick :global(canvas) { display: block; width: 100%; height: 100%; }
+  .head { position: absolute; left: 0; right: 0; top: 0; padding-top: 88px; z-index: 2; pointer-events: none; }
+  .in { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  .head .in { display: flex; flex-direction: column; gap: 8px; }
+  .eb { font-size: 12.5px; color: #8a8a85; }
+  h2 { font-family: var(--m-serif); font-weight: 400; font-size: clamp(34px, 4.4vw, 58px); line-height: 1; margin: 0; letter-spacing: -.02em; }
+  h2 em { font-style: italic; color: #fff; }
+  .step { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none; padding-bottom: 48px; }
+  .step .in { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cap { display: flex; flex-direction: column; gap: 8px; max-width: 460px; transition: opacity .35s, transform .35s; }
+  .cap.out { opacity: 0; transform: translateY(10px); }
+  .k { font-family: var(--m-serif); font-size: 18px; color: #8a8a85; }
+  h3 { font-family: var(--m-serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 44px); margin: 0; line-height: 1.05; letter-spacing: -.015em; }
+  .cap p { margin: 0; color: #b5b5af; font-size: 15px; }
+  .dots { display: flex; gap: 8px; align-items: center; }
+  .dots i { display: block; width: 28px; height: 2px; background: #3a3a37; transition: background .3s, width .3s; }
+  .dots i.on { background: #f2f2f0; width: 44px; }
+  .fade { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 3; pointer-events: none; }
+  @media (max-width: 760px) {
+    .cor { height: 560vh; }
+    .head { padding-top: 72px; }
+    h2 { font-size: 34px; }
+    .step { padding-bottom: 104px; }
+    h3 { font-size: 30px; }
+    .dots { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cap { transition: none; } }
+</style>
+
+<script>
+  // @ts-nocheck
+  const sec = document.getElementById('cor');
+  if (sec) {
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      import('three').then((T) => corridorBoot(T)).catch(() => {});
+    }, { rootMargin: '800px 0px' });
+    io.observe(sec);
+  }
+async function corridorBoot(THREE){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STEPS=[
+  ['Free audit','We watch real sessions and find exactly where people get stuck.'],
+  ['Flows before screens','We agree how a user reaches the first win before anyone draws a pixel.'],
+  ['Every screen, every state','Empty, loading, error and full. All designed, nothing left to guess.'],
+  ['Shipped','One clean handoff, and we stay on until it is live.']
+];
+const stick=document.getElementById('stick'),sec=document.getElementById('cor'),cap=document.getElementById('cap'),capK=document.getElementById('capK'),capH=document.getElementById('capH'),capP=document.getElementById('capP'),dots=[...document.querySelectorAll('#dots i')],fade=document.getElementById('fade'),head=document.getElementById('head');
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
+if(!hasGL()){stick.insertAdjacentHTML('beforeend','<div class="fallback">This preview needs WebGL.</div>');return}
+try{await document.fonts.load('400 200px Newsreader')}catch(e){}
+
+const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setClearColor(0x0d0d0c,1);r.useLegacyLights=true;
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;stick.prepend(r.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0d0d0c,6,34);
+const cam=new THREE.PerspectiveCamera(42,1,.1,200);
+scene.add(new THREE.HemisphereLight(0x8c8c88,0x0d0d0c,.18));
+
+const D=10,N=4,GW=5.2,GH=7.2,BAR=.42,DEP=.9;
+// Floor: dark, slightly glossy, translucent so the mirrored copy underneath reads as a reflection.
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,120),new THREE.MeshStandardMaterial({color:0x121211,roughness:.7,metalness:0,transparent:true,opacity:.86}));
+floor.rotation.x=-Math.PI/2;floor.position.z=-20;floor.receiveShadow=true;scene.add(floor);
+const world=new THREE.Group(),mirror=new THREE.Group();scene.add(world,mirror);mirror.scale.y=-1;
+
+function numTex(n){const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');g.clearRect(0,0,512,512);g.fillStyle='#f4f3f0';g.font='400 380px Newsreader';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(String(n),256,420);return new THREE.CanvasTexture(c)}
+const gates=[];
+for(let i=0;i<N;i++){
+  const z=-i*D;
+  const mk=(parent,refl)=>{
+    const g=new THREE.Group();g.position.z=z;parent.add(g);
+    const mat=new THREE.MeshStandardMaterial({color:0x2a2a28,roughness:.6,emissive:0x000000,transparent:refl,opacity:refl?.35:1});
+    const parts=[[GW+BAR*2,BAR,0,GH+BAR/2],[BAR,GH,-(GW/2+BAR/2),GH/2],[BAR,GH,(GW/2+BAR/2),GH/2]];
+    parts.forEach(([w,h,x,y])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,DEP),mat);m.position.set(x,y,0);if(!refl){m.castShadow=m.receiveShadow=true}g.add(m)});
+    // A thin lit edge on the inside of the frame.
+    const edgeMat=new THREE.MeshBasicMaterial({color:0x3a3a37,transparent:refl,opacity:refl?.3:1});
+    [[GW,.04,0,GH],[.04,GH,-GW/2,GH/2],[.04,GH,GW/2,GH/2]].forEach(([w,h,x,y])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,DEP+.02),edgeMat);m.position.set(x,y,0);g.add(m)});
+    // Big number standing on the floor just inside the gate.
+    const nm=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.MeshBasicMaterial({map:numTex(i+1),transparent:true,opacity:refl?.12:.16,depthWrite:false}));
+    nm.position.set(-GW/2+1.1,1.0,-.6);g.add(nm);
+    return {g,mat,edgeMat,nm};
+  };
+  const a=mk(world,false),b=mk(mirror,true);
+  const light=new THREE.PointLight(0xffffff,0,9,2);light.position.set(0,GH-.4,-.2);world.add(light);light.position.z+=z;
+  gates.push({z,a,b,light,glow:0});
+}
+// The light at the end of the corridor.
+const endZ=-(N-1)*D-14;
+const back=new THREE.Mesh(new THREE.PlaneGeometry(80,60),new THREE.MeshStandardMaterial({color:0x0d0d0c,roughness:1}));back.position.set(0,20,endZ-.05);scene.add(back);
+const endWall=new THREE.Mesh(new THREE.PlaneGeometry(GW*.92,GH),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));endWall.position.set(0,GH/2,endZ);scene.add(endWall);
+const endRefl=new THREE.Mesh(new THREE.PlaneGeometry(GW*.92,GH),new THREE.MeshBasicMaterial({color:0xffffff,fog:false,transparent:true,opacity:.18}));endRefl.position.set(0,-GH/2,endZ);scene.add(endRefl);
+const endGlow=new THREE.PointLight(0xffffff,1.2,26,2);endGlow.position.set(0,2.5,endZ+2.5);scene.add(endGlow);
+const key=new THREE.SpotLight(0xffffff,.6,60,.5,.9,1);key.position.set(-6,14,8);key.target.position.set(0,0,-10);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key,key.target);
+
+let narrow=false;
+function fit(){const w=stick.clientWidth,h=stick.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;narrow=cam.aspect<.9;cam.fov=narrow?62:42;cam.updateProjectionMatrix()}
+fit();new ResizeObserver(fit).observe(stick);
+
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+let p=0,cur=-1,mx=0,my=0,smx=0,smy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+function prog(){const rc=sec.getBoundingClientRect();return Math.min(1,Math.max(0,-rc.top/(sec.offsetHeight-innerHeight)))}
+function setStep(k){if(k===cur)return;cur=k;cap.classList.add('out');setTimeout(()=>{capK.textContent=(k+1)+' / 4';capH.textContent=STEPS[k][0];capP.textContent=STEPS[k][1];cap.classList.remove('out')},RM?0:220);dots.forEach((d,i)=>d.classList.toggle('on',i===k))}
+function draw(){
+  // Camera path: from in front of gate 1, through each gate, into the light.
+  const startZ=narrow?19:15,stopZ=endZ+1.2;
+  const P=RM?Math.min(p,.9):p;
+  const travel=ss(0,.92,P);
+  const z=startZ+(stopZ-startZ)*travel;
+  smx+=(mx-smx)*.06;smy+=(my-smy)*.06;
+  const sway=Math.sin(z*.35)*.25;
+  cam.position.set(sway+smx*.35,2.9-smy*.18,z);
+  cam.lookAt(sway*.4+smx*.8,2.9-smy*.3,z-10);
+  cam.rotation.z+=Math.sin(z*.22)*.015;
+  // Which step are we on: nearest gate ahead or just passed.
+  let k=0;gates.forEach((g,i)=>{if(z<g.z-.5)k=i+1});
+  setStep(Math.min(N-1,k));
+  gates.forEach((g,i)=>{
+    const dist=z-g.z;           // >0 gate ahead, <0 passed
+    const near=Math.max(0,1-Math.abs(dist-2)/7);
+    const lit=i===k?Math.max(.35,near):near*.5;
+    g.glow+=(lit-g.glow)*.12;
+    const e=g.glow;
+    g.a.mat.emissive.setScalar(e*.28);g.a.mat.color.setScalar(.16+e*.75);
+    g.a.edgeMat.color.setScalar(Math.min(1,.23+e*1.2));g.b.edgeMat.color.setScalar(Math.min(1,.23+e*1.2));g.b.mat.color.setScalar(.16+e*.75);
+    g.a.nm.material.opacity=.1+e*.5;
+    g.light.intensity=e*.9;
+  });
+  const out=ss(.86,1,P);fade.style.opacity=out.toFixed(3);
+  head.style.opacity=(1-ss(.02,.12,P)).toFixed(3);
+  endGlow.intensity=.8+travel*1.6;endWall.scale.setScalar(1);
+  r.render(scene,cam);
+}
+let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{}).observe(sec);
+setStep(0);
+(function loop(){if(vis){const t=prog();p+=(t-p)*(RM?1:.12);draw()}requestAnimationFrame(loop)})();
+draw();
+}
+</script>
