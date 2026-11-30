@@ -20,5 +20,14 @@
     "FORM_FROM": "Fackt site <forms@fackt.io>",
     // Lets the worker log crawler visits to Supabase (the "crawl" function checks it against journey_config.crawl_key).
     "CRAWL_KEY": "bfdc7682bf11afebe91f7efc0d8e6a8ff75f"
+  },
+  // Branch previews (staging): same public settings, forms marked as staging.
+  "previews": {
+    "vars": {
+      "GITHUB_CLIENT_ID": "Ov23liYHGDrgubuGRqqS",
+      "FORM_TO": "dominik@fackt.io",
+      "FORM_FROM": "Fackt staging <forms@fackt.io>",
+      "CRAWL_KEY": "bfdc7682bf11afebe91f7efc0d8e6a8ff75f"
+    }
   }
 }
