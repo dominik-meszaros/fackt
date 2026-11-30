@@ -13,7 +13,7 @@ import Work from '../components/home/Work.astro';
 import Apps from '../components/home/Apps.astro';
 import Services from '../components/home/Services.astro';
 import Audience from '../components/home/Audience.astro';
-import Process from '../components/home/Process.astro';
+import Corridor from '../components/home/Corridor.astro';
 import Proof from '../components/home/Proof.astro';
 import Pricing from '../components/home/Pricing.astro';
 import Working from '../components/home/Working.astro';
@@ -58,9 +58,7 @@ const schema = faqLd.length ? [{ '@context': 'https://schema.org', '@type': 'FAQ
       <Proof videos={videos} reviews={reviews} />
       <Step />
       <Services short />
-      <Step />
-      <Process />
-      <Step />
+      <Corridor />
       <Pricing variant="c" />
       <Step />
       {hasNotes && <><Notes /><Step /></>}
