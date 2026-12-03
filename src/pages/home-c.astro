@@ -42,7 +42,7 @@ const _schema = faqLd.length ? [{ '@context': 'https://schema.org', '@type': 'FA
     <main>
       <Hero variant="c" stage={stage} cats={stageCategories.map((c) => c.label)} all={all} quotes={quotes}
         title="We help SaaS products grow." text="For founders whose product is good but not growing. We find where users drop off, then design the fix: product, website or brand." />
-      <Work projects={featured} total={all.length} resultChips />
+      <Work projects={featured} total={all.filter((p) => !p.concept).length} resultChips />
       <Step />
       <Apps apps={all.filter((p) => p.ownApp)} />
       <ProofRow variant="c" />

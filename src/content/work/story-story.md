@@ -1,4 +1,5 @@
 ---
+# TODO(Dom): add a real result for story-story: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Story-Story
 service: Web design and branding
 category: web

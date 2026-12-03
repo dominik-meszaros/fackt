@@ -85,7 +85,7 @@ for (let i = 0; i * 18 < PH + 50; i++) {
       </section>
       <Logos />
       <Step />
-      <Work projects={featured} total={all.length} lean resultChips />
+      <Work projects={featured} total={all.filter((p) => !p.concept).length} lean resultChips />
       <Step />
       <Apps apps={all.filter((p) => p.ownApp)} />
       <Step />

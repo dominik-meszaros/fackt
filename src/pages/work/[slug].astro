@@ -24,6 +24,7 @@ const notes = await publishedPosts();
 const noteByCat: Record<string, string> = { web: 'saas-landing-page-above-the-fold', product: 'saas-dashboard-audit-checklist', branding: 'branding-saas-before-series-a', mobile: 'ios-app-design-cost' };
 const note = notes.find((b) => b.data.related === entry.id) ?? notes.find((b) => b.id === noteByCat[entry.data.category]);
 const p = entry.data;
+const concept = p.concept;
 // The service page this case study is proof for (by category, with a few hand picks), linked under the write-up.
 const svcFor: Record<string, string> = { firecut: 'saas-onboarding-design', 'promote-app': 'saas-dashboard-design', viewmax: 'saas-landing-page-design', nation: 'framer-agency-for-saas' };
 const svcByCat: Record<string, string> = { mobile: 'ios-app-design', web: 'saas-landing-page-design', product: 'saas-dashboard-design', branding: 'design-for-seed-stage-startups' };
@@ -67,13 +68,14 @@ const paras = (t?: string) => (t ?? '').split(/\n\s*\n/).map((s) => s.trim()).fi
         <div>
           <span class="crumb"><a href="/work">Work</a> <span>/</span> <b>{p.name}</b></span>
           {p.icon
-            ? <div class="appid"><img src={p.icon} alt={`${p.name} app icon`} width="64" height="64" /><div><h1>{p.name}</h1><span class="mu2">{p.service}</span></div></div>
-            : <><span class="tag">{p.service}</span><h1>{p.name}</h1></>}
+            ? <div class="appid"><img src={p.icon} alt={`${p.name} app icon`} width="64" height="64" /><div><h1>{p.name}{p.headline && <span class="h1s">{p.headline}</span>}</h1><span class="mu2">{p.service}</span></div></div>
+            : <><span class="tag">{concept ? `Concept · ${p.service}` : p.service}</span><h1>{p.name}{p.headline && <span class="h1s">{p.headline}</span>}</h1></>}
           <p class="lede">{p.summary}</p>
+          {concept && <p class="cnote">{p.getIt.length > 0 || /template/i.test(p.scope ?? '') ? 'Self-initiated concept, sold as a template. Names and numbers are sample content.' : 'Self-initiated concept. Names and numbers are sample content.'}</p>}
           {also.length > 0 && (
             <p class="also">See also: {also.map((w) => <a href={`/work/${w.id}`}>{w.data.name}, {w.data.service.toLowerCase()} &#8594;</a>)}</p>
           )}
-          {!app && p.results.length > 0 && (
+          {!app && !concept && p.results.length > 0 && (
             <div class="hnums">{p.results.slice(0, 3).map((r) => <div><b>{r.value}</b><span>{r.label}</span></div>)}</div>
           )}
           {!p.appStore && (
@@ -84,7 +86,7 @@ const paras = (t?: string) => (t ?? '').split(/\n\s*\n/).map((s) => s.trim()).fi
           )}
         </div>
         <dl class="cs-meta">
-          <div><dt>Client</dt><dd>{p.ownApp ? 'Fackt, our own app' : p.name}</dd></div>
+          {concept ? <div><dt>Type</dt><dd>{p.getIt.length > 0 || /template/i.test(p.scope ?? '') ? 'Concept, sold as a template' : 'Self-initiated concept'}</dd></div> : <div><dt>Client</dt><dd>{p.ownApp ? 'Fackt, our own app' : p.name}</dd></div>}
           {p.year && <div><dt>Year</dt><dd>{p.year}</dd></div>}
           <div><dt>Services</dt><dd>{p.service}</dd></div>
           {p.platform && <div><dt>Platform</dt><dd>{p.platform}</dd></div>}
@@ -221,13 +223,15 @@ const paras = (t?: string) => (t ?? '').split(/\n\s*\n/).map((s) => s.trim()).fi
             </span>
           </a>
       </div>
-      <WorkCta title="Want results like this?" />
+      <WorkCta title={concept ? 'Want a site like this for your product?' : 'Want results like this?'} />
     </main>
     <Footer />
   </div>
 </Base>
 
 <style>
+  .cs-h h1 .h1s { display: block; margin-top: 10px; font-size: .42em; line-height: 1.25; color: #555; max-width: 30ch; }
+  .cs-h .cnote { margin: -4px 0 18px; padding: 10px 12px; border: 1px dashed #bbb; font-size: 13.5px; color: #555; max-width: 560px; }
   .getit { width: min(960px, 100% - 32px); margin: 48px auto 0; padding: 18px 24px; border: 1px solid #dcdcd8; border-radius: 10px; display: flex; gap: 16px 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 15px; box-sizing: border-box; }
   .getit b { font-weight: 600; }
   .getit .gl { display: flex; gap: 10px; flex-wrap: wrap; }

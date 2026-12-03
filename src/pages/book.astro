@@ -6,6 +6,14 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
+const bookFaq = [
+  ['What happens on the call?', 'You walk Dom through your product, your website or your brand and what you want it to do. He asks a few questions about your users and goals, points out what he would change first, and you leave with clear next steps, whether you work together or not.'],
+  ['Do I need to prepare anything?', 'A link to your product or website is enough. If the product sits behind a login, a quick screen share works too. No pitch deck needed.'],
+  ['Is the call really free?', 'Yes. It is 30 minutes, free and without any commitment.'],
+  ['What does working with Fackt cost?', 'Fixed-scope projects start from $5,000 and a monthly retainer is $6,900.'],
+  ['Do you also do SEO, AEO and conversion work?', 'Yes. We help SaaS products get found on Google and in AI answers like ChatGPT and Perplexity, and turn more visitors into signups with conversion fixes and A/B tests.'],
+  ['Not ready for a call?', 'Send your product for a free audit instead: a video walkthrough and a written list of fixes within 2 days, no call needed.'],
+];
 const agenda = [
   { t: 'Your product and goals', d: 'What you are building, who it is for, and what success looks like.' },
   { t: 'A look at what exists', d: 'Bring your product, site or Figma file. We go through it together.' },
@@ -15,8 +23,8 @@ const agenda = [
 <Base
   image="/og/book.jpg"
   title="Book a free strategy call | Fackt"
-  description="Book a free 30 minute strategy call with Fackt. We help SaaS products grow with product thinking and design."
-  schema={[{ '@context': 'https://schema.org', '@type': 'Service', name: 'Free 30 minute strategy call', serviceType: 'Product design consultation',
+  description="Book a free 30 minute call with Dom, founder of Fackt: walk through your SaaS product, website or brand and leave with clear next steps, free and without commitment."
+  schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: bookFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, { '@context': 'https://schema.org', '@type': 'Service', name: 'Free 30 minute strategy call', serviceType: 'Product design consultation',
     provider: { '@type': 'Organization', name: 'Fackt', url: 'https://fackt.io' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     description: 'A free 30 minute call with Dom, founder of Fackt, about your SaaS product, website or brand, with clear next steps whether you work together or not.' }]}
 >
@@ -59,6 +67,7 @@ const agenda = [
           <details><summary>Do I need to prepare anything?</summary><p>A link to your product or website is enough. If the product sits behind a login, a quick screen share works too. No pitch deck needed.</p></details>
           <details><summary>Is the call really free?</summary><p>Yes. It is 30 minutes, free and without any commitment. If you would like to see how we work first, browse <a href="/work">the case studies</a>.</p></details>
           <details><summary>What does working with Fackt cost?</summary><p>Fixed-scope projects start from $5,000 and a monthly retainer is $6,900. The full breakdown is in <a href="/blog/saas-product-design-cost">how much SaaS product design costs</a>.</p></details>
+          <details><summary>Do you also do SEO, AEO and conversion work?</summary><p>Yes. We help SaaS products get found on Google and in AI answers like ChatGPT and Perplexity, and turn more visitors into signups with conversion fixes and A/B tests. See <a href="/services/growth">growth: SEO, AEO and CRO</a>.</p></details>
           <details><summary>Not ready for a call?</summary><p>Send your product for a <a href="/audit">free audit</a> instead: a video walkthrough and a written list of fixes within 2 days, no call needed.</p></details>
         </div>
       </section>

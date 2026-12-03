@@ -46,7 +46,7 @@ const _schema = faqLd.length ? [{ '@context': 'https://schema.org', '@type': 'FA
         title="We help SaaS products grow." text="Product thinking and design for founders who need more signups, activation and retention, not just nicer screens." />
       <ProofRow variant="b" />
       <Step />
-      <Work projects={featured} total={all.length} lean resultChips />
+      <Work projects={featured} total={all.filter((p) => !p.concept).length} lean resultChips />
       <Step />
       <Apps apps={all.filter((p) => p.ownApp)} />
       <Step />

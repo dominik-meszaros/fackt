@@ -1,4 +1,5 @@
 ---
+# TODO(Dom): add a real result for glowtify: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Glowtify
 service: Product design
 category: product

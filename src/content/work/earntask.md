@@ -1,4 +1,5 @@
 ---
+# TODO(Dom): add a real result for earntask: before, after, timeframe and source (client or platform reported). Never invent one.
 name: EarnTask
 service: Web design
 category: web

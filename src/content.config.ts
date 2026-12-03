@@ -46,6 +46,10 @@ const work = defineCollection({
     getIt: z.array(z.object({ platform: z.string(), url: z.string(), price: z.string().optional() })).optional().default([]),
     // Our own apps (Dozy, Ritual): app icon, a card cover at the card ratio, an App Store link, one line for the homepage
     // apps section, the stack, and `chapters` (title, text, board image) which switch the case study to the chapter layout.
+    // A self-initiated concept, sold as a template: not client work. Shown under Concepts and templates, never counted as a client project.
+    concept: z.boolean().optional().default(false),
+    // Optional outcome-style line shown in the case study H1 after the name.
+    headline: z.string().optional(),
     ownApp: z.boolean().default(false),
     appStore: z.string().optional(),
     icon: z.string().optional(),

@@ -19,11 +19,11 @@ export const site = {
   calLink: 'fackt/30min',
   location: 'Slovakia',
   socials: [
-    { label: 'X', href: 'https://x.com/kcinimoDM' },
+    { label: 'X', href: 'https://x.com/dominikmeszaros' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dominik-meszaros/' },
     { label: 'Behance', href: 'https://www.behance.net/dominikmeszaros' },
-    { label: 'YouTube', href: 'https://www.youtube.com/@kcinimoDM' },
-    { label: 'Contra', href: 'https://contra.com/dominik_meszaros_bpbjfgt0?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=dominik_meszaros_bpbjfgt0' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@dmeszaros' },
+    { label: 'Contra', href: 'https://contra.com/dominik_meszaros_bpbjfgt0' },
   ],
 };
 
@@ -72,6 +72,14 @@ export const services = [
     text: 'A visual identity that makes a young product look established and trusted, in the product and outside it.',
     tags: ['Visual Identity', 'Brand Systems'],
   },
+  {
+    title: 'Growth: SEO, AEO & CRO',
+    short: 'Get found on Google and in AI answers, then turn more visitors into signups.',
+    slug: 'growth',
+    shape: 'e',
+    text: 'More of the right people find you on Google and in ChatGPT, Perplexity and Google AI answers, and more of them sign up once they land.',
+    tags: ['SEO', 'AEO', 'Conversion Optimization', 'A/B Testing'],
+  },
 ] as const;
 
 export const industries = ['SaaS', 'Tech', 'AI', 'Web3', 'Education'];
@@ -91,7 +99,7 @@ export const testimonials = [
 ];
 
 // TODO before launch: confirm the current Contra rating.
-export const rating = { value: '4.96/5', source: 'Contra', href: 'https://contra.com/dominik_meszaros_bpbjfgt0?referralExperimentNid=DEFAULT_REFERRAL_PROGRAM&referrerUsername=dominik_meszaros_bpbjfgt0' };
+export const rating = { value: '4.96/5', source: 'Contra', href: 'https://contra.com/dominik_meszaros_bpbjfgt0' };
 
 export const reviews = [
   {

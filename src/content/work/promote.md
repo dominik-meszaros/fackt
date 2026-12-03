@@ -1,4 +1,5 @@
 ---
+# TODO(Dom): add a real result for promote: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Promote.fun
 service: Branding
 category: branding
@@ -24,10 +25,6 @@ approach: |-
   The logomark is a stylized "P" that subtly mirrors a megaphone: communication, amplification and reach. Its geometric balance and clean edges express modernity and trust, and the forward-leaning form conveys motion and progress. Space Grotesk carries the type, and a vibrant Promote Green against Modern Charcoal gives the system energy while keeping it performance-driven.
 
   The identity is grounded in six values: authenticity first, collaboration over competition, creator empowerment, transparent growth, performance-driven impact and innovation in simplicity.
-resultsTitle: What the platform reported
-results:
-  - { value: "85%", label: "of creators reported higher engagement after joining gamified community challenges" }
-  - { value: "2.5x", label: "faster campaign discovery through the categorized Trending and Almost Done segments" }
 gallery:
   - { image: /uploads/promote-hero.webp, caption: "Promote", kind: board }
   - { image: /uploads/promote-personality.webp, caption: "Brand personality", kind: board }

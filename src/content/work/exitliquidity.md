@@ -1,4 +1,5 @@
 ---
+# TODO(Dom): add a real result for exitliquidity: before, after, timeframe and source (client or platform reported). Never invent one.
 name: ExitLiquidity
 service: Landing page design
 category: web

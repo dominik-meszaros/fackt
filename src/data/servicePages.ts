@@ -160,4 +160,39 @@ export const servicePages: ServicePage[] = [
       { q: 'How does pricing work?', a: pricingAnswer },
     ],
   },
+  {
+    // TODO(Dom): confirm prices or a growth package. Until then it uses the same $5,000 project floor and $6,900 retainer as every service.
+    slug: 'growth',
+    seoTitle: 'SaaS SEO, AEO and CRO: get found and convert | Fackt',
+    seoDescription:
+      'Growth work for SaaS: SEO, AEO for ChatGPT, Perplexity and Google AI answers, and conversion optimization with A/B tests, done by the team that designs your pages.',
+    headline: 'Get found on Google and in AI answers. Then turn more visitors into signups.',
+    lede: 'SEO, AEO and conversion work for SaaS, done by the same people who design and build your pages, so the fixes ship instead of sitting in a report.',
+    fan: [{ image: '/uploads/tradox-screen.webp', label: 'TradoxVPS', work: 'tradox' }, { image: '/uploads/viewmax-website.webp', label: 'ViewMax', work: 'viewmax' }, { image: '/uploads/earntask-screen.webp', label: 'EarnTask', work: 'earntask' }],
+    tint: 'mint',
+    work: ['tradox', 'viewmax', 'earntask', 'story-story'],
+    deliverables: [
+      { title: 'SEO plan and fixes', text: 'Which searches your buyers make, which page answers each one, and the technical fixes that keep Google from ranking you.', icon: 'seo' },
+      { title: 'AEO for AI answers', text: 'llms.txt, clear question and answer pages, schema and comparison pages, so ChatGPT, Perplexity and Google AI can cite you.', icon: 'flows' },
+      { title: 'Pages that answer buyers', text: 'Pricing, comparison, use case and cost pages written and designed around what people actually search.', icon: 'landing' },
+      { title: 'Conversion audit', text: 'Where visitors drop off on your site and in signup, with fixes ordered by impact.', icon: 'audit' },
+      { title: 'A/B tests', text: 'A test plan and the variants designed and built, with a dashboard that shows which one wins.', icon: 'toggle' },
+      { title: 'Monthly report', text: 'Rankings, AI mentions, signups and what we change next, in plain words.', icon: 'cms' },
+    ],
+    process: [
+      { title: 'Audit', text: 'Search, AI answers and conversion: where you show up, where you do not, and where people leave.', icon: 'audit' },
+      { title: 'Plan', text: 'A short list of pages and fixes, ordered by how much they move signups.', icon: 'structure' },
+      { title: 'Build and fix', text: 'We design, write and ship the pages and fixes ourselves, in Framer, Webflow or code.', icon: 'build' },
+      { title: 'Test and report', text: 'A/B tests on the pages that matter, and a monthly report on what changed.', icon: 'launch' },
+    ],
+    tools: ['Google Search Console', 'PostHog', 'Framer', 'Webflow', 'Code'],
+    review: 0,
+    faq: [
+      { q: 'What is the difference between SEO and AEO?', a: 'SEO gets your pages ranked in Google results. AEO, answer engine optimization, gets your product named and linked when people ask ChatGPT, Perplexity or Google AI for a tool like yours. Both need clear pages that answer real questions; AEO also needs structured data, llms.txt and comparison pages that AI tools can quote.' },
+      { q: 'How long until we see results?', a: 'Conversion fixes and A/B tests show results in weeks, as soon as there is enough traffic to read them. SEO and AEO usually take two to four months to move rankings and AI mentions.' },
+      { q: 'Do you also design and build the pages?', a: 'Yes. That is the point: the same team finds the problem, designs the fix and ships it, in Framer, Webflow or code.' },
+      { q: 'Do you work with early-stage products?', a: 'Yes. With little traffic we start with conversion and the pages buyers search for, and run tests that still give a clear answer at low volume.' },
+      { q: 'How does pricing work?', a: pricingAnswer },
+    ],
+  },
 ];

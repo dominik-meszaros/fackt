@@ -10,14 +10,15 @@ import { services, pricing } from '../../data/site';
 import { servicePages } from '../../data/servicePages';
 
 const all = await getCollection('work');
-const icon = (slug: string) => ((sketch.services as Record<string, string>)[slug] ?? '').replace('class="sk"', 'class="si"');
+const icon = (slug: string) => ((sketch.services as Record<string, string>)[slug] ?? icons.seo).replace('class="sk"', 'class="si"').replace('class="ico"', 'class="si"');
 // Recent project shown on each service row: a screen where the work reads at thumbnail size, from a project that is
 // mainly that service. Falls back to the first case study listed for the service page.
 const picks: Record<string, { slug: string; image: string; label: string }> = {
   'product-design': { slug: 'firecut', image: '/uploads/firecut-home.webp', label: 'Product design' },
   'web-design-development': { slug: 'isend', image: '/uploads/isend-11.webp', label: 'Landing page design' },
-  'motion-design': { slug: 'meridian', image: '/uploads/meridian-05.webp', label: 'Scroll motion, art drawn in code' },
+  'motion-design': { slug: 'meridian', image: '/uploads/meridian-05.webp', label: 'Concept: scroll motion, art drawn in code' },
   'visual-branding': { slug: 'flashloop', image: '/uploads/flashloop-10.webp', label: 'Brand identity' },
+  growth: { slug: 'tradox', image: '/uploads/tradox-screen.webp', label: 'Conversion: signups tripled' },
 };
 const items = services.map((s) => {
   const page = servicePages.find((p) => p.slug === s.slug)!;
@@ -34,8 +35,8 @@ import '../../styles/icons.css';
 ---
 <Base
   image="/og/services.jpg"
-  title="Services: SaaS product, web, motion and branding | Fackt"
-  description="Fackt designs SaaS products, websites, motion and brand identities for SaaS and tech companies. Explore our services."
+  title="Services: SaaS product, web, growth and branding | Fackt"
+  description="Product design, websites, motion, branding and growth (SEO, AEO and CRO) for SaaS teams: what each service includes, how it works and what it costs."
   schema={svcLd}
 >
   <div class="m-page">
@@ -44,7 +45,7 @@ import '../../styles/icons.css';
     <main>
       <section class="wrap hd">
         <nav class="crumb" aria-label="Breadcrumb"><a href="/">Fackt</a><span>/</span><b aria-current="page">Services</b></nav>
-        <h1>Everything a SaaS product needs<br class="br" /> to look and feel world class.</h1>
+        <h1>Everything a SaaS product needs<br class="br" /> to win users and keep them.</h1>
         <p class="lede">Four services, one team. Most clients start with one and add the rest as they grow. Every project starts with a written brief and a free strategy call, and ends with files your developers can build from.</p>
       </section>
 

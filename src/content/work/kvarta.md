@@ -8,6 +8,7 @@ keywords: [real estate website, property developer website, residential developm
 image: /uploads/tpl-kvarta-01.webp
 preview: /uploads/tpl-kvarta-preview.webp
 tint: peach
+concept: true
 featured: false
 order: 7.2
 platform: Website, desktop to phone, built in Framer

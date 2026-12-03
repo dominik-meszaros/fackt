@@ -20,7 +20,7 @@ Fackt helps SaaS and AI products grow with product thinking and design. It was f
 
 ## Key facts
 
-- Services: SaaS product design (UX audits, user flows, UI, design systems, prototypes, mobile apps), web design and development (Framer, Webflow, custom code), motion design, visual branding.
+- Services: SaaS product design (UX audits, user flows, UI, design systems, prototypes, mobile apps), web design and development (Framer, Webflow, custom code), motion design, visual branding, and growth work (SEO, AEO for AI answers, and conversion optimization with A/B tests).
 - Pricing: ${pricingFaq ? pricingFaq.a : 'See the pricing section on the homepage.'}
 - Free product audit: ${auditJson.text}
 - Free 30 minute strategy call with Dom: ${u(site.bookPage)}
@@ -37,7 +37,11 @@ ${niches.map((n) => `- [${n.seoTitle.split('|')[0].trim()}](${u(`/${n.slug}`)}):
 
 ## Case studies
 
-${work.map((w) => `- [${w.data.name}: ${w.data.service}](${u(`/work/${w.id}`)}): ${w.data.summary}`).join('\n')}
+${work.filter((w) => !w.data.concept).map((w) => `- [${w.data.name}: ${w.data.service}](${u(`/work/${w.id}`)}): ${w.data.summary}`).join('\n')}
+
+## Concepts and templates (self-initiated, sample content, not client work)
+
+${work.filter((w) => w.data.concept).map((w) => `- [${w.data.name}](${u(`/work/${w.id}`)}): ${w.data.summary}`).join('\n')}
 ${posts.length ? `
 ## Notes (blog)
 
