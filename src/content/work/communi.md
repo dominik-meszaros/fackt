@@ -25,7 +25,7 @@ approachTitle: One calm command center for the whole business
 approach: |-
   A minimalist command center: a high-contrast, content-first interface that uses purposeful whitespace to remove distractions and streamline creator workflows.
 
-  Unified growth analytics: one hub that merges member activity with profit tracking, with clear data visualisations at a glance.
+  Unified growth analytics: one hub that merges member activity with profit tracking, with clear data visualizations at a glance.
 
   The work ran in four stages over seven weeks: discovery and stakeholder audits, information architecture and UX copy, visual exploration with a cohesive design system, then refinement and a pixel-perfect handoff to the development team. The desktop command center was then carried over to a native mobile app, so the community stays active around the clock.
 gallery:

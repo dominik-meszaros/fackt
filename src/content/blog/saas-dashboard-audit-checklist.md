@@ -11,7 +11,7 @@ faq:
     a: "First impression, the empty state, the path to the first win, navigation, the most common task, search and filters, hierarchy, numbers with context, tables, loading and error states, destructive actions and consistency."
   - q: "How long does a UX audit take?"
     a: "You can run the 12 checks on your own product in an afternoon. Fackt's free audit comes back within 2 days as a video walkthrough and a written list of fixes."
-  - q: "How do you prioritise audit findings?"
+  - q: "How do you prioritize audit findings?"
     a: "Rank each finding by how many users it affects and how close it is to signups, activation or revenue, then fix from the top."
 ---
 
@@ -45,7 +45,7 @@ Keep a simple note for each issue: where it happens, what goes wrong, and who it
 
 ### Finding things
 
-**4. Navigation that matches the job.** Read the sidebar out loud. Does it describe what users come to do, or how your database is organised? Labels like "Entities" or "Resources" usually mean the second.
+**4. Navigation that matches the job.** Read the sidebar out loud. Does it describe what users come to do, or how your database is organized? Labels like "Entities" or "Resources" usually mean the second.
 
 **5. The most common task.** Pick the one thing people do most often and count the clicks. In the Floxy dashboard, generating a proxy list took more clicks than a daily task should, so the new plan card puts it one click away.
 
@@ -67,7 +67,7 @@ Keep a simple note for each issue: where it happens, what goes wrong, and who it
 
 ### Consistency
 
-**12. One system, everywhere.** Compare three screens side by side. Do buttons, spacing, colours and wording behave the same way? Small differences add up to a product that feels like it was built by five teams, and they slow down every new feature, because nobody knows which version is the right one.
+**12. One system, everywhere.** Compare three screens side by side. Do buttons, spacing, colors and wording behave the same way? Small differences add up to a product that feels like it was built by five teams, and they slow down every new feature, because nobody knows which version is the right one.
 
 ## What happens with the list
 

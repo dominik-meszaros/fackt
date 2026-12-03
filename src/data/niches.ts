@@ -101,7 +101,7 @@ export const niches: Niche[] = [
       { q: 'How much does a SaaS dashboard redesign cost?', a: 'Most dashboard redesigns are a fixed project from $5,000, done in 2 to 6 weeks. Ongoing design is $6,900 a month.' },
       { q: 'Do you work with our existing design system?', a: 'Yes. We extend what you have, or set up a small system as part of the project.' },
       { q: 'Can you start with an audit?', a: 'Yes. Send your product and within 2 days you get a video walkthrough and a written list of fixes, ordered by impact.' },
-      { q: 'Will our developers be able to build it?', a: 'You get organised Figma files with specs and states, ready to build from.' },
+      { q: 'Will our developers be able to build it?', a: 'You get organized Figma files with specs and states, ready to build from.' },
     ],
     note: { slug: 'saas-dashboard-audit-checklist', title: 'The SaaS dashboard audit: 12 things we check first', text: 'Run it on your own product in an afternoon.' },
     endTitle: "Let's look at your dashboard together.",

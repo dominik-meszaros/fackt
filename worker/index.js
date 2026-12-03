@@ -102,6 +102,15 @@ export default {
       const clean = pathname.replace(/(\/index)?\.html$/, '') || '/';
       return Response.redirect(new URL(clean + url.search, url).toString(), 301);
     }
+    // Trailing slash: one permanent redirect to the clean address (the asset handler answers with a temporary 307).
+    if (pathname.length > 1 && pathname.endsWith('/') && (request.method === 'GET' || request.method === 'HEAD')) {
+      return Response.redirect(new URL(pathname.replace(/\/+$/, '') + url.search, url).toString(), 301);
+    }
+    // The 404 page itself is not a page to index: answer its own address with a real 404.
+    if (pathname === '/404' || pathname === '/404.html') {
+      const nf = await env.ASSETS.fetch(new Request(new URL('/404', url), request));
+      return new Response(nf.body, { status: 404, headers: nf.headers });
+    }
     const ua = request.headers.get('user-agent') || '';
     const isHome = pathname === '/' || pathname === '/index' || pathname === '/index.html';
     const human = !detect(ua) && !/bot|crawl|spider|slurp|preview|headless/i.test(ua);

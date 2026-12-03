@@ -80,7 +80,7 @@ if (wall) {
       <aside class="vside">
         <div class="vtop"><span class="vn" data-vd-idx>01 / 01</span><button type="button" class="vx" data-vd-close aria-label="Close video"><svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4L14 14M14 4L4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg></button></div>
         <p class="vq">Video testimonial</p>
-        <h3 data-vd-name></h3>
+        <p class="vdn" data-vd-name></p>
         <p class="vr" data-vd-role></p>
         <div class="vnav">
           <button type="button" data-vd-prev aria-label="Previous video"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M11 7H3M6.5 3.5L3 7L6.5 10.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></button>
@@ -132,7 +132,7 @@ if (wall) {
   .vx { all: unset; cursor: pointer; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 3px; box-shadow: inset 0 0 0 1px #dcdcd8; color: #111; }
   .vx:hover { box-shadow: inset 0 0 0 1px #111; }
   .vq { margin: 18px 0 0; font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #8a8a86; }
-  .vside h3 { margin: 6px 0 0; font-family: var(--m-serif); font-weight: 400; font-size: 28px; line-height: 1.1; }
+  .vside .vdn { margin: 6px 0 0; font-family: var(--m-serif); font-weight: 400; font-size: 28px; line-height: 1.1; }
   .vr { margin: 4px 0 0; font-size: 13.5px; color: #6a6a66; }
   .vnav { display: flex; gap: 6px; margin-top: 16px; }
   .vnav button { all: unset; cursor: pointer; height: 34px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; border-radius: 3px; box-shadow: inset 0 0 0 1px #dcdcd8; font-size: 13px; font-weight: 500; color: #111; }
@@ -173,7 +173,7 @@ if (wall) {
     .vn { color: #fff; background: rgba(17,17,17,.6); padding: 3px 7px; border-radius: 2px; }
     .vx { background: #fff; }
     .vq, .vup, .vlist { display: none; }
-    .vside h3 { grid-column: 1; margin: 0; font-size: 22px; }
+    .vside .vdn { grid-column: 1; margin: 0; font-size: 22px; }
     .vr { grid-column: 1; }
     .vnav { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
     .vcta { grid-column: 1 / -1; margin-top: 14px; }

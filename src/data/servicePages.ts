@@ -37,7 +37,7 @@ export const servicePages: ServicePage[] = [
     tint: 'blue',
     work: ['communi', 'floxy', 'glowtify', 'promote-app', 'viewmax', 'earntask'],
     deliverables: [
-      { title: 'UX audit', text: 'A clear review of where users get stuck, with prioritised fixes.', icon: 'audit' },
+      { title: 'UX audit', text: 'A clear review of where users get stuck, with prioritized fixes.', icon: 'audit' },
       { title: 'User flows and structure', text: 'Onboarding, core workflows and navigation mapped before any pixels.', icon: 'flows' },
       { title: 'High fidelity UI', text: 'Every screen and every state: empty, loading, error and success.', icon: 'ui' },
       { title: 'Design systems', text: 'Components, tokens and documentation your team can build on.', icon: 'system' },
@@ -133,7 +133,7 @@ export const servicePages: ServicePage[] = [
     seoDescription:
       'Visual branding for SaaS, AI and tech startups: logo and wordmark, visual identity, brand systems and guidelines that carry into your product and website.',
     headline: 'Brand identities that make young tech products look established.',
-    lede: 'We build the visual language, voice and feeling that makes you immediately recognisable, and make sure it works inside your product, not just on a logo sheet.',
+    lede: 'We build the visual language, voice and feeling that makes you immediately recognizable, and make sure it works inside your product, not just on a logo sheet.',
     fan: [{ image: '/uploads/nation-lockup.webp', label: 'Nation', work: 'nation' }, { image: '/uploads/floxy-brand-posters.webp', label: 'Floxy', work: 'floxy-brand' }, { image: '/uploads/promote-poster.webp', label: 'Promote.fun', work: 'promote' }],
     tint: 'mint',
     work: ['promote', 'floxy-brand'],

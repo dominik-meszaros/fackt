@@ -31,7 +31,7 @@ results:
 chapters:
   - title: Brand and the sloth
     text: |-
-      Dozy, a soft and sleepy name, with a sloth as the hero. The icon is the sloth hugging its pillow on a night sky. Nunito Black for the big friendly lines, Urbanist for the interface, and a palette from deep night to a bright purple with one colour per sleep stage.
+      Dozy, a soft and sleepy name, with a sloth as the hero. The icon is the sloth hugging its pillow on a night sky. Nunito Black for the big friendly lines, Urbanist for the interface, and a palette from deep night to a bright purple with one color per sleep stage.
 
       We drew a full set of sloth states and wrote the rules for when each one shows: live tracking first, then one off events, then last night's mood against your own average, then the time of day. The sloth is never sad and never blames you.
     image: /uploads/dozy-sloths.webp
@@ -40,9 +40,9 @@ chapters:
     text: |-
       When is which sloth. A priority ladder decides what you see, and the morning mood scale maps the score to a face, so the app always feels consistent.
     image: /uploads/dozy-system.webp
-  - title: Type and colour
+  - title: Type and color
     text: |-
-      Nunito Black and Urbanist, and a palette with one colour per sleep stage, so the charts read at a glance at 7am.
+      Nunito Black and Urbanist, and a palette with one color per sleep stage, so the charts read at a glance at 7am.
     image: /uploads/dozy-type.webp
   - title: The sleep engine
     text: |-
