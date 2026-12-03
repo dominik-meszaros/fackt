@@ -1,0 +1,26 @@
+---
+// Visible homepage FAQ: the same questions the FAQPage schema on the homepage declares, so search engines and
+// AI assistants see on the page exactly what the markup says.
+interface Props { items: { question: string; answer: string }[] }
+const { items } = Astro.props;
+---
+<section class="hf" id="faq" aria-labelledby="hf-h">
+  <h2 id="hf-h">Questions founders ask</h2>
+  <div>
+    {items.map((f, i) => (
+      <details open={i === 0}><summary>{f.question}</summary><p>{f.answer}</p></details>
+    ))}
+  </div>
+</section>
+<style>
+  .hf { width: min(960px, 100% - 32px); margin: 72px auto 0; padding-top: 28px; border-top: 1px solid #dcdcd8; display: grid; grid-template-columns: 260px 1fr; gap: 40px; text-align: left; }
+  .hf h2 { margin: 0; font-family: var(--m-serif); font-weight: 400; font-size: 28px; line-height: 1.15; }
+  .hf details { border-bottom: 1px solid #ececea; padding: 16px 0; }
+  .hf details:first-child { padding-top: 0; }
+  .hf summary { list-style: none; cursor: pointer; font-weight: 500; font-size: 15px; display: flex; justify-content: space-between; gap: 16px; }
+  .hf summary::-webkit-details-marker { display: none; }
+  .hf summary::after { content: '+'; color: #8a8a86; font-weight: 400; }
+  .hf details[open] summary::after { content: '\2212'; }
+  .hf p { margin: 8px 0 0; color: #6a6a66; font-size: 14.5px; line-height: 1.6; max-width: 620px; }
+  @media (max-width: 720px) { .hf { grid-template-columns: 1fr; gap: 16px; margin-top: 48px; } }
+</style>

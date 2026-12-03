@@ -3,6 +3,7 @@
 name: Floxy
 service: Brand identity
 category: branding
+headline: "A proxy brand that shows speed and trust without the cliches"
 summary: "The Floxy brand: a pixel-built identity for a proxy infrastructure platform that shows speed, trust and digital freedom without cybersecurity cliches."
 seoTitle: "Floxy brand identity: pixel logo for a proxy platform"
 keywords: [branding, brand identity, logo, pixel, visual identity, proxy, infrastructure, guidelines, typography]

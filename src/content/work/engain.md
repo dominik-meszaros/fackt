@@ -3,6 +3,7 @@
 name: Engain
 service: Product design
 category: product
+headline: "Reddit threads turned into customers, in one click"
 summary: A dashboard that finds Reddit threads where people ask for what a business sells, scores them and drafts a reply, designed end to end and then grown page by page.
 seoTitle: "Reddit lead discovery dashboard design | Engain"
 keywords: [engain, reddit, reddit marketing, lead generation, lead discovery, saas dashboard, ai replies, ai agent, onboarding, pricing, checkout, sidebar redesign, design system, responsive design, product design]

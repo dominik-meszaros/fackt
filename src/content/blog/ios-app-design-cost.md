@@ -1,7 +1,7 @@
 ---
 title: "How much it costs to design and build an iOS app, and what moves the price"
 seoTitle: "How much does iOS app development cost in 2026?"
-description: "What it costs to design and develop an iOS app in 2026 with a freelancer, a studio or an agency, from a simple one flow app to a subscription app with accounts, and the five decisions that move the price."
+description: "What it costs to design and develop an iOS app in 2026 with a freelancer, a studio or an agency, and the five decisions that move the price the most."
 category: Pricing
 cover: /uploads/blog/cover-13.webp
 date: 2026-11-08

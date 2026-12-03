@@ -2,6 +2,7 @@
 name: Dozy
 service: Brand, product design and iOS app
 category: mobile
+headline: "Our own sleep app, from the name to 28k lines of SwiftUI"
 summary: Our own sleep tracker and smart alarm for iPhone. We named it, drew the sloth, designed every screen, wrote 28k lines of SwiftUI and shipped it in 20 languages.
 seoTitle: "Sleep tracker app design and SwiftUI build | Dozy"
 keywords: [sleep, sleep tracker, smart alarm, snoring, ios, iphone, app, mascot, illustration, branding, subscription, swiftui, revenuecat, paywall, a/b testing, widgets, localization, alarmkit, posthog, analytics, notifications, gamification]

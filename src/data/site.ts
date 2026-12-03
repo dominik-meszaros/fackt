@@ -35,7 +35,7 @@ export const nav = [
 ];
 
 export const clients = [
-  'ClickUp', 'Viewmax', 'BlackBox AI', 'Communi', 'DevSignal', 'Shredder',
+  'ClickUp', 'ViewMax', 'BlackBox AI', 'Communi', 'DevSignal', 'Shredder',
   'Earntask', 'Engain', 'Flashloop', 'Raena', 'Livis', 'Quittr',
 ];
 
@@ -94,7 +94,7 @@ export const testimonials = [
   { id: 'igor', name: 'Igor W.', role: 'Co-Founder', company: 'eCom Space', duration: '0:50', video: '' },
   { id: 'stanley', name: 'Stanley S.', role: 'Owner', company: 'Classweep', duration: '0:35', video: '' },
   { id: 'chris', name: 'Chris R.', role: 'Founder', company: 'AcmeStudio', duration: '1:25', wide: true, video: '' },
-  { id: 'david', name: 'David S.', role: 'Founder', company: 'Kindscore', duration: '0:20', video: '' },
+  { id: 'david', name: 'David S.', role: 'Founder', company: 'KindScore', duration: '0:20', video: '' },
   { id: 'nick', name: 'Nick M.', role: 'Founder', company: 'WineBuddy', duration: '1:06', video: '' },
 ];
 

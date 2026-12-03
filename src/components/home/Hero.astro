@@ -80,8 +80,8 @@ const index = {
       <a href={`/work/${p.slug}`} class:list={['shot', { ph: p.imageKind === 'phone' && !p.stageImage, bleed: !!p.stageImage, on: i === 0 }]} data-slug={p.slug} data-i={i}
         tabindex={i === 0 ? 0 : -1} aria-hidden={i === 0 ? undefined : 'true'}>
         {i === 0 && !reel
-          ? <img src={p.stageImage ?? p.image} alt={`${p.name}, ${p.service.toLowerCase()} by Fackt`} width="2240" height="1120" loading="eager" fetchpriority="high" decoding="async" />
-          : <img data-src={p.stageImage ?? p.image} alt={`${p.name}, ${p.service.toLowerCase()} by Fackt`} width="2240" height="1120" decoding="async" />}
+          ? <img src={p.stageImage ?? p.image} alt={`${p.name}, ${p.service.replace(/^./, (c) => c.toLowerCase())} by Fackt`} width="2240" height="1120" loading="eager" fetchpriority="high" decoding="async" />
+          : <img data-src={p.stageImage ?? p.image} alt={`${p.name}, ${p.service.replace(/^./, (c) => c.toLowerCase())} by Fackt`} width="2240" height="1120" decoding="async" />}
       </a>
     ))}
 

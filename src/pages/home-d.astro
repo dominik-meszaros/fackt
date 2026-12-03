@@ -29,7 +29,7 @@ const bySlug = new Map(all.map((p) => [p.slug, p]));
 const reel = stageCategories.flatMap((c) => c.slides.filter((s) => bySlug.has(s.slug)).map((s) => ({ ...bySlug.get(s.slug)!, img: s.image })));
 const featured = all.filter((p) => p.featured).slice(0, 6);
 const videos = (await getCollection('videos')).sort(byOrder).map((e) => e.data);
-const reviews = (await getCollection('reviews')).sort(byOrder).map((e) => e.data);
+const reviews = (await getCollection('reviews')).sort(byOrder).map((e) => e.data).filter((r) => r.home);
 
 const faqs = [
   { q: 'What do you design?', a: 'Products, websites and brands for SaaS and AI startups: dashboards, mobile apps, landing pages and the identity around them. Sites are built in Framer, Webflow or code.' },

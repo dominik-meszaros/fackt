@@ -9,13 +9,20 @@
       <h2 id="cor-h">Four gates. <em>Then you ship.</em></h2>
     </div></div>
     <div class="step"><div class="in">
-      <div class="cap" id="cap"><span class="k" id="capK">1 / 4</span><h3 id="capH">Free audit</h3><p id="capP">We watch real sessions and find exactly where people get stuck.</p></div>
+      <ol class="vh">
+        <li><b>Free audit:</b> We go through your product like a new user would and find exactly where people get stuck.</li>
+        <li><b>Flows before screens:</b> We agree how a user reaches the first win before anyone draws a pixel.</li>
+        <li><b>Every screen, every state:</b> Empty, loading, error and full. All designed, nothing left to guess.</li>
+        <li><b>Shipped:</b> One clean handoff, and we stay on until it is live.</li>
+      </ol>
+      <div class="cap" id="cap" aria-hidden="true"><span class="k" id="capK">1 / 4</span><h3 id="capH">Free audit</h3><p id="capP">We go through your product like a new user would and find exactly where people get stuck.</p></div>
       <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </div></div>
   </div>
 </section>
 
 <style>
+  .vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .cor { position: relative; height: 400vh; background: #0d0d0c; color: #f2f2f0; }
   .stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .stick :global(canvas) { display: block; width: 100%; height: 100%; }
@@ -60,7 +67,7 @@
 async function corridorBoot(THREE){
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STEPS=[
-  ['Free audit','We watch real sessions and find exactly where people get stuck.'],
+  ['Free audit','We go through your product like a new user would and find exactly where people get stuck.'],
   ['Flows before screens','We agree how a user reaches the first win before anyone draws a pixel.'],
   ['Every screen, every state','Empty, loading, error and full. All designed, nothing left to guess.'],
   ['Shipped','One clean handoff, and we stay on until it is live.']

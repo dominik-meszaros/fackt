@@ -29,7 +29,7 @@ const prints = [
         <>
           <span class="sh" data-sh={p.i} aria-hidden="true"></span>
           <button class="pr" type="button" data-pr={p.i} data-d={p.d.join(',')} data-m={p.m.join(',')} aria-label={`${p.data.name}: pick up the print`}>
-            <img src={`/uploads/${p.img}.webp`} alt={`${p.data.name}, ${p.data.service.toLowerCase()} by Fackt`} draggable="false" loading={p.i < 6 ? 'eager' : 'lazy'} decoding="async" />
+            <img src={`/uploads/${p.img}.webp`} alt={`${p.data.name}, ${p.data.service.replace(/^./, (c) => c.toLowerCase())} by Fackt`} draggable="false" loading={p.i < 6 ? 'eager' : 'lazy'} decoding="async" />
             <i class="grain" aria-hidden="true"></i><i class="spec" aria-hidden="true"></i>
           </button>
         </>

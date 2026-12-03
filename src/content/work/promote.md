@@ -3,6 +3,7 @@
 name: Promote.fun
 service: Branding
 category: branding
+headline: "A bold, creator-first brand for a platform that pays for performance"
 summary: "The Promote.fun brand: a bold, creator-first identity for the platform that pays creators for performance. Logo, colors, type and how they work together."
 seoTitle: "Promote.fun brand identity: logo, colors and type"
 keywords: [branding, brand identity, logo, visual identity, creator, marketing, influencer, performance marketing]

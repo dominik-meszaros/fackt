@@ -1,6 +1,7 @@
 ---
 title: "Designing onboarding that gets users to the first win"
-description: "Fewer steps, one clear first action, and the moment people decide to stay."
+seoTitle: "SaaS onboarding that gets users to the first win"
+description: "How to design SaaS onboarding that gets new users to their first win: fewer steps, one clear first action, and the moment people decide to stay."
 category: Onboarding
 cover: /uploads/blog/cover-04.webp
 date: 2026-10-27

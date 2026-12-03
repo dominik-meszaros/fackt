@@ -57,7 +57,7 @@ A redesign is not new paint on old screens. The money goes to four things.
 ## How to keep the cost down without cutting corners
 
 1. **Redesign the flow that costs you most first.** Usually onboarding or the main dashboard. You get a result you can measure before you commit to the rest. Our [SaaS dashboard audit checklist](/blog/saas-dashboard-audit-checklist) helps you find it.
-2. **Decide if it is a redesign at all.** Sometimes the screens are fine and the code is the problem, or the other way round. We wrote about that in [redesign or refactor](/blog/redesign-or-refactor).
+2. **Decide if it is a redesign at all.** Sometimes the screens are fine and the code is the problem, or the other way round. A short audit usually shows which one it is.
 3. **Write the goal as one sentence.** "We want more trial users to connect their first data source." A goal like that decides what is in scope and what is not, and it makes quotes comparable.
 4. **Reuse what works.** Keep the parts users already understand. A redesign that changes everything also makes everyone learn everything again.
 

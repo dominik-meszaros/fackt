@@ -64,7 +64,7 @@ import '../../styles/icons.css';
               <span class="exl">Recent project</span>
               {s.recent ? (
                 <>
-                  <span class:list={['exi', { ph: s.recent.imageKind === 'phone' && !s.recent.preview, pv: !!s.recent.preview }]}><img src={s.recent.preview ?? s.recent.image} alt={`${s.recent.name}, ${s.recent.service.toLowerCase()} by Fackt`} loading="lazy" decoding="async" /></span>
+                  <span class:list={['exi', { ph: s.recent.imageKind === 'phone' && !s.recent.preview, pv: !!s.recent.preview }]}><img src={s.recent.preview ?? s.recent.image} alt={`${s.recent.name}, ${s.recent.service.replace(/^./, (c) => c.toLowerCase())} by Fackt`} loading="lazy" decoding="async" /></span>
                   <b>{s.recent.name}</b><small>{s.recent.service}</small>
                 </>
               ) : (

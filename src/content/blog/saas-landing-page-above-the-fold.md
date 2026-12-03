@@ -1,6 +1,6 @@
 ---
 title: "What a SaaS landing page needs above the fold"
-description: "The few things a visitor has to understand before they scroll, and what can safely wait."
+description: "What a SaaS landing page needs above the fold: the few things a visitor has to understand before they scroll, and what can safely wait further down."
 category: Landing pages
 cover: /uploads/blog/cover-06.webp
 date: 2026-10-28

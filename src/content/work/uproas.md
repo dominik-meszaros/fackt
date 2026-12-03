@@ -3,6 +3,7 @@
 name: Uproas
 service: Product design
 category: product
+headline: "Every ad account on one screen, from zero to 34 screens in two weeks"
 summary: "Uproas ad account platform design: a client app and an admin panel for agency ad accounts on Meta, Google and TikTok, designed from zero to 34 screens in two weeks."
 seoTitle: "Uproas: ad account platform and admin panel design"
 keywords: [uproas, ad accounts, agency ad accounts, meta ads, facebook ads, google ads, tiktok ads, ads manager, compliance, campaign builder, wallet, admin panel, saas dashboard, fintech, adtech, product design]

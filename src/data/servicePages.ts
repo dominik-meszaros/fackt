@@ -33,7 +33,7 @@ export const servicePages: ServicePage[] = [
       'Product design for SaaS and tech companies: UX audits, user flows, high fidelity UI, design systems, prototypes and mobile apps, handed off ready for development.',
     headline: 'Product design that grows activation and retention.',
     lede: 'We find where users get stuck or leave, then design the flows, dashboards and mobile apps that fix it, from the first user flow to dev-ready UI.',
-    fan: [{ image: '/uploads/viewmax-screen.webp', label: 'Viewmax', work: 'viewmax' }, { image: '/uploads/promote-app-screen.webp', label: 'Promote', work: 'promote-app' }, { image: '/uploads/glowtify-screen.webp', label: 'Glowtify', work: 'glowtify' }],
+    fan: [{ image: '/uploads/viewmax-screen.webp', label: 'ViewMax', work: 'viewmax' }, { image: '/uploads/promote-app-screen.webp', label: 'Promote.fun', work: 'promote-app' }, { image: '/uploads/glowtify-screen.webp', label: 'Glowtify', work: 'glowtify' }],
     tint: 'blue',
     work: ['communi', 'floxy', 'glowtify', 'promote-app', 'viewmax', 'earntask'],
     deliverables: [
@@ -66,7 +66,7 @@ export const servicePages: ServicePage[] = [
       'Website design and development for SaaS and tech: landing pages, marketing sites and redesigns that turn visitors into signups, built in Framer, Webflow or custom code.',
     headline: 'Websites for SaaS and tech that turn visitors into signups.',
     lede: 'From pre-launch landing pages to complete marketing site redesigns, we design and build sites that explain your product fast and make the next step obvious.',
-    fan: [{ image: '/uploads/viewmax-website.webp', label: 'Viewmax', work: 'viewmax' }, { image: '/uploads/tradox-screen.webp', label: 'TradoxVPS', work: 'tradox' }, { image: '/uploads/earntask-screen.webp', label: 'EarnTask', work: 'earntask' }],
+    fan: [{ image: '/uploads/viewmax-website.webp', label: 'ViewMax', work: 'viewmax' }, { image: '/uploads/tradox-screen.webp', label: 'TradoxVPS', work: 'tradox' }, { image: '/uploads/earntask-screen.webp', label: 'EarnTask', work: 'earntask' }],
     tint: 'peach',
     work: ['viewmax', 'story-story', 'tradox', 'earntask'],
     deliverables: [
@@ -100,7 +100,7 @@ export const servicePages: ServicePage[] = [
       'Fackt is a motion design agency for SaaS: product animations, interaction design, interactive Rive assets, web animation and 3D for tech products.',
     headline: 'Motion design for SaaS that sells the product and shows how it works.',
     lede: 'We use animation and interaction to guide attention, communicate state, and make every action in your product and on your site feel satisfying.',
-    fan: [{ image: '/uploads/tradox-illustrations.webp', label: 'TradoxVPS', work: 'tradox' }, { image: '/uploads/promote-logo-motion.webp', label: 'Promote', work: 'promote' }, { image: '/uploads/tradox-assets.webp', label: 'TradoxVPS', work: 'tradox' }],
+    fan: [{ image: '/uploads/tradox-illustrations.webp', label: 'TradoxVPS', work: 'tradox' }, { image: '/uploads/promote-logo-motion.webp', label: 'Promote.fun', work: 'promote' }, { image: '/uploads/tradox-assets.webp', label: 'TradoxVPS', work: 'tradox' }],
     tint: 'lilac',
     work: ['tradox'],
     deliverables: [
@@ -134,7 +134,7 @@ export const servicePages: ServicePage[] = [
       'Visual branding for SaaS, AI and tech startups: logo and wordmark, visual identity, brand systems and guidelines that carry into your product and website.',
     headline: 'Brand identities that make young tech products look established.',
     lede: 'We build the visual language, voice and feeling that makes you immediately recognisable, and make sure it works inside your product, not just on a logo sheet.',
-    fan: [{ image: '/uploads/nation-lockup.webp', label: 'Nation', work: 'nation' }, { image: '/uploads/floxy-brand-posters.webp', label: 'Floxy', work: 'floxy-brand' }, { image: '/uploads/promote-poster.webp', label: 'Promote', work: 'promote' }],
+    fan: [{ image: '/uploads/nation-lockup.webp', label: 'Nation', work: 'nation' }, { image: '/uploads/floxy-brand-posters.webp', label: 'Floxy', work: 'floxy-brand' }, { image: '/uploads/promote-poster.webp', label: 'Promote.fun', work: 'promote' }],
     tint: 'mint',
     work: ['promote', 'floxy-brand'],
     deliverables: [

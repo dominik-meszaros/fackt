@@ -1,0 +1,94 @@
+---
+// About Dom and Fackt: who does the work, what we do, where the proof lives. Also the Person entity for search and AI
+// assistants (blog author.url and the organization's founder point here).
+// TODO(Dom): add a photo of you (public/uploads/dom.webp) and a line or two on your background and years of experience.
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site, rating } from '../data/site';
+import { homeSettings } from '../data/settings';
+
+const logos = (homeSettings.logos as { name: string }[]).map((l) => l.name);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://fackt.io/about#dom',
+  name: 'Dominik Mészáros',
+  alternateName: 'Dom',
+  jobTitle: 'Founder',
+  worksFor: { '@type': 'Organization', name: 'Fackt', url: site.url },
+  url: 'https://fackt.io/about',
+  email: `mailto:${site.email}`,
+  homeLocation: { '@type': 'Country', name: site.location },
+  knowsAbout: ['SaaS product design', 'UX design', 'Web design', 'Framer', 'Webflow', 'Motion design', 'Brand identity', 'SEO', 'Answer engine optimization', 'Conversion rate optimization', 'iOS app design'],
+  sameAs: site.socials.map((s) => s.href),
+};
+---
+<Base title="About Dom and Fackt: who designs your product | Fackt" description="Fackt is a product design studio for SaaS and app founders, led by Dominik Mészáros (Dom) from Slovakia: who does the work, what we do and where to see the results." schema={[person]}>
+  <div class="m-page">
+    <Nav />
+    <main class="ab">
+      <span class="crumb"><a href="/">Fackt</a> <span>/</span> <b>About</b></span>
+      <h1>A founder-led studio that helps SaaS products grow.</h1>
+      <p class="lede">Fackt is a product design studio for SaaS and app founders, run by Dominik Mészáros (Dom) from {site.location}. We find where users drop off, then design and ship the fix: the product, the website, the brand, and the search and conversion work that brings people in.</p>
+
+      <section>
+        <h2>Who does the work</h2>
+        {/* TODO(Dom): say who designs and builds day to day (just you, or you plus a small team) and how you split the work. */}
+        <p>Every project starts with Dom: he is on the strategy call and walks you through the audit of your product. Clients who prefer it get invoices in USD from Fackt Labs LLC, our US company.</p>
+      </section>
+
+      <section>
+        <h2>What we do</h2>
+        <ul>
+          <li><a href="/services/product-design">Product design</a>: onboarding, flows, dashboards and mobile apps that keep users.</li>
+          <li><a href="/services/web-design-development">Websites</a>: landing pages and marketing sites in Framer, Webflow or code.</li>
+          <li><a href="/services/growth">Growth</a>: SEO, AEO for AI answers, and conversion work with A/B tests.</li>
+          <li><a href="/services/motion-design">Motion</a> and <a href="/services/visual-branding">branding</a> that make a young product look established.</li>
+        </ul>
+        <p>We also ship our own iOS apps, <a href="/work/dozy">Dozy</a> and <a href="/work/ritual">Ritual</a>, with the same process we use for clients: name, brand, every screen, the Swift code and the paywalls.</p>
+      </section>
+
+      <section>
+        <h2>Where to see the results</h2>
+        <ul>
+          <li><a href="/work/tradox">TradoxVPS</a>: after the new page went live, the share of visitors who sign up tripled.</li>
+          <li><a href="/work/firecut">FireCut</a>: 68 of 100 cancellation reasons traced back to design, then redesigned.</li>
+          <li><a href="/work/promote-app">Promote.fun</a>: 2.5x faster campaign discovery, as reported by their team.</li>
+          <li>{rating.value} average rating from clients on <a href={rating.href} target="_blank" rel="noopener">{rating.source}</a>.</li>
+        </ul>
+        {logos.length > 0 && <p class="mu">Founders and teams we have worked with include {logos.join(', ')}.</p>}
+      </section>
+
+      <section>
+        <h2>Find Dom online</h2>
+        <p class="soc">{site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener me">{s.label}</a>)}<a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </section>
+
+      <div class="acts">
+        <a class="m-btn dk" href={site.bookPage} data-journey="About: book a call">Book a 30 minute call</a>
+        <a class="m-btn lt" href="/audit" data-journey="About: free audit">Get a free audit</a>
+      </div>
+    </main>
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  .ab { width: min(720px, 100% - 32px); margin: 0 auto; padding: 56px 0 88px; }
+  .crumb { font-size: 12.5px; color: var(--m-mu-2); display: flex; gap: 8px; align-items: center; }
+  .crumb a { color: inherit; text-decoration: none; }
+  .crumb b { color: var(--m-ink); font-weight: 500; }
+  h1 { margin: 14px 0 0; font-family: var(--m-serif); font-weight: 400; font-size: 46px; line-height: 1.08; letter-spacing: -.02em; }
+  .lede { margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #555; }
+  section { margin-top: 44px; padding-top: 24px; border-top: 1px solid #ececea; }
+  h2 { margin: 0 0 12px; font-family: var(--m-serif); font-weight: 400; font-size: 26px; }
+  p, li { font-size: 15px; line-height: 1.65; color: #444; }
+  ul { margin: 0; padding-left: 18px; }
+  li + li { margin-top: 6px; }
+  a { color: #111; }
+  .mu { color: #777; font-size: 14px; }
+  .soc { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+  .acts { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 720px) { h1 { font-size: 34px; } }
+</style>

@@ -52,7 +52,7 @@ export const niches: Niche[] = [
     h1: 'SaaS dashboard design',
     lede: 'For SaaS teams whose dashboard shows data instead of answers. We redesign it so users find the one number they came for, in seconds.',
     hero: { work: 'communi', caption: 'Communi, creator command center', image: '/uploads/communi-desktop.webp' },
-    logos: ['Algrow', 'FireCut', 'Communi', 'Viewmax', 'ClickUp'],
+    logos: ['Algrow', 'FireCut', 'Communi', 'ViewMax', 'ClickUp'],
     results: [
       { value: '68 / 100', label: 'FireCut cancellation reasons traced to design, then redesigned', source: 'FireCut case study', href: '/work/firecut' },
       { value: '12 → 1', label: 'flat grid of tools turned into one clear starting point', source: 'FireCut case study', href: '/work/firecut' },
@@ -162,7 +162,7 @@ export const niches: Niche[] = [
     h1: 'SaaS onboarding design',
     lede: 'For SaaS teams who get signups but not active users. We redesign the first minutes so people reach their first win before they leave.',
     hero: { work: 'firecut', caption: 'FireCut, AI editing plugin' },
-    logos: ['FireCut', 'Communi', 'Algrow', 'Viewmax', 'ClickUp'],
+    logos: ['FireCut', 'Communi', 'Algrow', 'ViewMax', 'ClickUp'],
     results: [
       { value: '68 / 100', label: 'FireCut cancellation reasons traced to design, then redesigned', source: 'FireCut case study', href: '/work/firecut' },
       { value: '13', label: 'onboarding steps in Ritual, every one tracked in analytics', source: 'Ritual case study', href: '/work/ritual' },
@@ -300,7 +300,7 @@ export const niches: Niche[] = [
     h1: 'SaaS design for San Francisco startups',
     lede: 'For SF founders who need to ship design faster than a local hire allows. We talk in your morning, design while you sleep, and bill in USD through our US company.',
     hero: { work: 'floxy', caption: 'Floxy, proxy dashboard' },
-    logos: ['Algrow', 'FireCut', 'Communi', 'Viewmax', 'ClickUp'],
+    logos: ['Algrow', 'FireCut', 'Communi', 'ViewMax', 'ClickUp'],
     results: [
       { value: '68 / 100', label: 'FireCut cancellation reasons traced to design, then redesigned', source: 'FireCut case study', href: '/work/firecut' },
       { value: '12 → 1', label: 'flat grid of tools turned into one clear starting point', source: 'FireCut case study', href: '/work/firecut' },
@@ -362,7 +362,7 @@ export const niches: Niche[] = [
     h1: 'Design for seed-stage startups',
     lede: 'At seed, design is not about polished screens. It is about doing things in the right order: the story first, then the launch video, the landing page, onboarding, and only then the product polish.',
     hero: { work: 'glowtify', caption: 'Glowtify, AI marketing platform, now seed funded', image: '/uploads/glowtify-preview.webp' },
-    logos: ['Algrow', 'FireCut', 'Communi', 'Viewmax', 'ClickUp'],
+    logos: ['Algrow', 'FireCut', 'Communi', 'ViewMax', 'ClickUp'],
     results: [
       { value: '7 weeks', label: 'from discovery to developer handoff for Communi', source: 'Communi case study', href: '/work/communi' },
       { value: '68 / 100', label: 'FireCut cancellation reasons traced to design, then redesigned', source: 'FireCut case study', href: '/work/firecut' },
@@ -374,7 +374,7 @@ export const niches: Niche[] = [
       stages: [
         { weeks: 'Week 0 to 1', icon: 'refine', title: 'Story', why: 'If you cannot say who it is for in one sentence, no screen will fix it.', decide: 'Who the first users are, the one promise, and what proves it.', ship: 'The headline, the pitch narrative and the words every later page reuses.' },
         { weeks: 'Week 1 to 3', icon: 'play', title: 'Launch video', why: 'People believe what they see working. A 60 to 90 second video sells before anyone signs up.', decide: 'The three flows that show the product best, and the order to show them in.', ship: 'A product video with animated flows, cut for your site, X and LinkedIn.', proof: { label: 'CaseWize', href: '#spotlight' } },
-        { weeks: 'Week 2 to 4', icon: 'landing', title: 'Landing page', why: 'One promise, one proof, one action. Everything else waits until people ask for it.', decide: 'Waitlist, demo or self serve signup, and the proof above the fold.', ship: 'A Framer or Webflow page your team can edit, with the video built in.', proof: { label: 'Viewmax', href: '/work/viewmax' } },
+        { weeks: 'Week 2 to 4', icon: 'landing', title: 'Landing page', why: 'One promise, one proof, one action. Everything else waits until people ask for it.', decide: 'Waitlist, demo or self serve signup, and the proof above the fold.', ship: 'A Framer or Webflow page your team can edit, with the video built in.', proof: { label: 'ViewMax', href: '/work/viewmax' } },
         { weeks: 'Week 4 to 6', icon: 'proto', title: 'Onboarding', why: 'Signups are not users. The first minutes decide who stays.', decide: 'What the first win is, and the shortest way to reach it.', ship: 'First run, empty states, nudges and the events to track every step.', proof: { label: 'Ritual', href: '/work/ritual' } },
         { weeks: 'Week 6 to 10', icon: 'apps', title: 'Core product', why: 'Now polish pays off, because you know what people actually use.', decide: 'The one screen people come back for, and what it must answer.', ship: 'Core screens, states and a small design system your engineers build from.', proof: { label: 'Floxy', href: '/work/floxy' } },
         { weeks: 'Week 8 to 12', icon: 'seo', title: 'Paywall and growth', why: 'Pricing is a guess until you test it. Make testing cheap from day one.', decide: 'Free versus paid, the paywall moment and the loops that bring people back.', ship: 'Paywall layouts you can switch remotely, share moments and recap emails.', proof: { label: 'Dozy', href: '/work/dozy' } },
@@ -487,7 +487,7 @@ export const niches: Niche[] = [
     h1: 'Design for AI startups',
     lede: 'For AI teams whose product does something new, but whose site reads like every other AI tool. We design the page, the product and the brand so people get what it does before they read a word.',
     hero: { work: 'firecut', caption: 'FireCut, AI editing plugin for Premiere Pro' },
-    logos: ['BlackBox AI', 'FireCut', 'Polar', 'Flashloop', 'Viewmax'],
+    logos: ['BlackBox AI', 'FireCut', 'Polar', 'Flashloop', 'ViewMax'],
     results: [
       { value: '12 → 1', label: 'FireCut tools turned from a flat grid into one clear flow', source: 'FireCut case study', href: '/work/firecut' },
       { value: '68 / 100', label: 'FireCut cancellation reasons traced to design, then redesigned', source: 'FireCut case study', href: '/work/firecut' },
@@ -579,7 +579,7 @@ export const niches: Niche[] = [
     h1: 'Design for creator and marketing tools',
     lede: 'For platforms that creators and marketers open every day. We design dashboards, campaign flows and websites that make earnings, reach and the next step obvious.',
     hero: { work: 'promote-app', caption: 'Promote.fun, creator earnings and campaigns' },
-    logos: ['Communi', 'Engain', 'Viewmax', 'Algrow', 'ClickUp'],
+    logos: ['Communi', 'Engain', 'ViewMax', 'Algrow', 'ClickUp'],
     results: [
       { value: '85%', label: 'of Promote.fun creators reported higher engagement after gamified challenges', source: 'Promote.fun case study', href: '/work/promote-app' },
       { value: '16 → 7', label: 'Engain sidebar items, grouped around the workflow', source: 'Engain case study', href: '/work/engain' },
@@ -609,8 +609,8 @@ export const niches: Niche[] = [
     faqTitle: 'Design for creator tools, answered',
     faq: [
       { q: 'What makes a good creator dashboard?', a: 'One number first, usually earnings or reach, with context next to it. Then the next action: a campaign to join, a post to make or a payout to claim.' },
-      { q: 'Have you designed for the creator economy before?', a: 'Yes: Promote.fun (brand and app), Communi (community platform), Story-Story (influencer marketing), Engain (Reddit leads) and Viewmax (a video editor for creators).' },
-      { q: 'Can you design the website and the product together?', a: 'Yes, and it works better: the site promises exactly what the product delivers. We did both for Viewmax and Story-Story.' },
+      { q: 'Have you designed for the creator economy before?', a: 'Yes: Promote.fun (brand and app), Communi (community platform), Story-Story (influencer marketing), Engain (Reddit leads) and ViewMax (a video editor for creators).' },
+      { q: 'Can you design the website and the product together?', a: 'Yes, and it works better: the site promises exactly what the product delivers. We did both for ViewMax and Story-Story.' },
       { q: 'How much does it cost?', a: 'Fixed projects start at $5,000 and take 2 to 6 weeks. Ongoing design is $6,900 a month, pause or cancel any time.' },
     ],
     note: { slug: 'saas-dashboard-audit-checklist', title: 'The SaaS dashboard audit: 12 things we check first', text: 'Run it on your own product in an afternoon.' },
@@ -678,7 +678,7 @@ export const niches: Niche[] = [
     h1: 'In-house designer vs design agency',
     lede: 'Hiring your first designer is a big step. Here is when an in-house hire pays off, when an agency is the better bet, and why many startups do both, in that order.',
     hero: { work: 'glowtify', caption: 'Glowtify, designed with us before seed, now funded', image: '/uploads/glowtify-preview.webp' },
-    logos: ['Algrow', 'FireCut', 'Communi', 'Viewmax', 'ClickUp'],
+    logos: ['Algrow', 'FireCut', 'Communi', 'ViewMax', 'ClickUp'],
     results: [
       { value: '2 to 6 weeks', label: 'for a fixed project, from first call to handoff', source: 'How we work', href: '/services' },
       { value: '7 weeks', label: 'from discovery to developer handoff for Communi', source: 'Communi case study', href: '/work/communi' },

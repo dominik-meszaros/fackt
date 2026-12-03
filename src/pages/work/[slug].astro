@@ -73,7 +73,7 @@ const paras = (t?: string) => (t ?? '').split(/\n\s*\n/).map((s) => s.trim()).fi
           <p class="lede">{p.summary}</p>
           {concept && <p class="cnote">{p.getIt.length > 0 || /template/i.test(p.scope ?? '') ? 'Self-initiated concept, sold as a template. Names and numbers are sample content.' : 'Self-initiated concept. Names and numbers are sample content.'}</p>}
           {also.length > 0 && (
-            <p class="also">See also: {also.map((w) => <a href={`/work/${w.id}`}>{w.data.name}, {w.data.service.toLowerCase()} &#8594;</a>)}</p>
+            <p class="also">See also: {also.map((w) => <a href={`/work/${w.id}`}>{w.data.name}, {w.data.service.replace(/^./, (c) => c.toLowerCase())} &#8594;</a>)}</p>
           )}
           {!app && !concept && p.results.length > 0 && (
             <div class="hnums">{p.results.slice(0, 3).map((r) => <div><b>{r.value}</b><span>{r.label}</span></div>)}</div>
@@ -96,7 +96,7 @@ const paras = (t?: string) => (t ?? '').split(/\n\s*\n/).map((s) => s.trim()).fi
       </section>
 
       <div class:list={['cs-stage', { ph: p.imageKind === 'phone' && !p.preview, pv: !!p.preview }]}>
-        <picture>{p.card && <source media="(max-width: 720px)" srcset={p.card} />}<img src={p.preview ?? p.image} alt={`${p.name}, ${p.service.toLowerCase()} by Fackt`} /></picture>
+        <picture>{p.card && <source media="(max-width: 720px)" srcset={p.card} />}<img src={p.preview ?? p.image} alt={`${p.name}, ${p.service.replace(/^./, (c) => c.toLowerCase())} by Fackt`} /></picture>
       </div>
 
       <section class:list={['cs-body', { solo: blocks.length < 2, app }]}>

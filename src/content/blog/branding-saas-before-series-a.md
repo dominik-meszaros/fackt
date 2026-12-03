@@ -1,6 +1,7 @@
 ---
 title: "Branding a SaaS before Series A: what is worth paying for"
-description: "What early teams need now, what can wait, and the signals that it is time for a full identity."
+seoTitle: "Branding a SaaS before Series A: what to pay for"
+description: "What an early SaaS team needs from a brand now, what can wait until after the round, and the signals that it is time to pay for a full identity."
 category: Branding
 cover: /uploads/blog/cover-07.webp
 date: 2026-10-29

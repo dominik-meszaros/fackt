@@ -97,6 +97,8 @@ const reviews = defineCollection({
     highlight: z.string(),
     text: z.string(),
     link: z.string().optional().default(''),
+    // false keeps the review off the homepage (it still shows where reviews are listed by project).
+    home: z.boolean().optional().default(true),
     order: z.number().default(99),
   }),
 });

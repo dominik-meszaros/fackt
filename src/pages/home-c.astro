@@ -29,7 +29,7 @@ const stage = stageCategories.flatMap((c, ci) => c.slides.filter((s) => bySlug.h
 const featured = all.filter((p) => p.featured).slice(0, 6);
 const quotes = (await getCollection('quotes')).sort(byOrder).map((e) => e.data);
 const videos = (await getCollection('videos')).sort(byOrder).map((e) => e.data);
-const reviews = (await getCollection('reviews')).sort(byOrder).map((e) => e.data);
+const reviews = (await getCollection('reviews')).sort(byOrder).map((e) => e.data).filter((r) => r.home);
 // Structured answers for search engines and AI assistants: the "ask anything" answers on the homepage as a FAQ.
 import { homeSettings } from '../data/settings';
 const faqLd = (homeSettings.ask as any[]).filter((a) => a.type === 'answer' && a.answer);

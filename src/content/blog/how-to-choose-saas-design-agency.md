@@ -1,7 +1,7 @@
 ---
 title: "How to choose a SaaS design agency: 10 questions to ask before you sign"
-seoTitle: "How to choose a SaaS design agency: 10 questions to ask"
-description: "The questions that separate a SaaS design agency that moves your numbers from one that delivers nice screens: proof, process, who does the work, pricing, handoff and what happens after launch."
+seoTitle: "How to choose a SaaS design agency: 10 questions"
+description: "Ten questions that show whether a SaaS design agency will move your numbers or just deliver nice screens: proof, who does the work, scope, price and handoff."
 category: Pricing
 cover: /uploads/blog/cover-23.webp
 date: 2026-12-03

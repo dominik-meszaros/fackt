@@ -1,7 +1,7 @@
 ---
 title: "SaaS pricing page design: what to put on it and in what order"
-seoTitle: "SaaS pricing page design: 9 things that make people pick a plan"
-description: "How to design a SaaS pricing page that helps buyers choose: the order of the page, how many plans, the comparison table, annual billing, and the questions to answer before checkout."
+seoTitle: "SaaS pricing page design: 9 things that sell a plan"
+description: "How to design a SaaS pricing page that helps buyers choose: page order, how many plans, the comparison table, annual billing and the checkout questions."
 category: Landing pages
 cover: /uploads/blog/cover-22.webp
 date: 2026-11-30

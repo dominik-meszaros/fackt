@@ -3,6 +3,7 @@
 name: TradoxVPS
 service: Landing page design and hero animation
 category: web
+headline: "A trading VPS page that tripled conversion"
 summary: "TradoxVPS landing page design: a hero drawn around the Ryzen chip, specs instead of claims, and a page that tripled conversion after it went live."
 seoTitle: "TradoxVPS: trading VPS landing page that tripled conversion"
 keywords: [trading vps, vps landing page, hosting website design, forex vps, hardware website, saas landing page, landing page redesign, conversion rate, web design, hero animation, motion, figma, design system, dark mode, fackt]

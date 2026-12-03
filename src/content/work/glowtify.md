@@ -3,6 +3,7 @@
 name: Glowtify
 service: Product design
 category: product
+headline: "An AI marketing platform rebuilt from written docs into clear workflows"
 summary: A redesign of an AI marketing platform's knowledge experience, with a modern design system and workflows rebuilt from written documentation.
 seoTitle: "AI marketing platform redesign and design system | Glowtify"
 keywords: [ai, marketing, saas, dashboard, design system, redesign, knowledge base, integrations, connectors, workflow, web app]
@@ -20,7 +21,7 @@ challenge: |-
   The existing platform had been built on an outdated design system, and over time inconsistencies had piled up across components, layouts, spacing, typography and interaction patterns. Instead of high-fidelity designs, we were handed documentation describing the existing flows, so written requirements had to become complete user experiences while keeping the platform's business logic intact.
 
   Key challenges: a legacy design system with inconsistent UI, workflows that existed only as documentation, a complex information hierarchy, limited component reuse and inconsistent interaction patterns.
-approachTitle: Rebuilding the foundation, not just refreshing the surface
+approachTitle: New workflows and a design system, not just a new coat of paint
 approach: |-
   We approached the redesign from both a UX and a design system perspective. Rather than repainting the interface, we rebuilt the foundation: a scalable component library, better navigation patterns and simpler user journeys, with the original functionality intact.
 

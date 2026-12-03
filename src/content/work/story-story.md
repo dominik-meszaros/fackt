@@ -3,6 +3,7 @@
 name: Story-Story
 service: Web design and branding
 category: web
+headline: "Influencer marketing in one workspace instead of five tools"
 summary: A color-coded landing page and brand UI for an influencer marketing platform that brings discovery, monitoring, saved content and campaigns into one workspace.
 seoTitle: "Influencer platform landing page and brand UI | Story-Story"
 keywords: [website, landing page, web design, branding, saas, influencer, marketing, creator, color system, motion]

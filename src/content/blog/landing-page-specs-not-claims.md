@@ -1,6 +1,6 @@
 ---
 title: "Specs, not claims: the landing page change that tripled a trading VPS's conversion"
-seoTitle: "Landing page that tripled conversion: specs, not claims"
+seoTitle: "Specs, not claims: the page that tripled conversion"
 description: "Every trading VPS page says fast, reliable and secure. We rebuilt TradoxVPS around the one thing rivals did not have, and conversion tripled after launch."
 category: Landing pages
 cover: /uploads/blog/cover-16.webp

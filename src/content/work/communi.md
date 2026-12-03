@@ -3,8 +3,9 @@
 name: Communi
 service: Product design
 category: product
+headline: "One platform to run a creator community, desktop to mobile"
 summary: All-in-one community platform for creators, designed end to end from the desktop command center to a native mobile app.
-seoTitle: "Creator community platform design, desktop to mobile | Communi"
+seoTitle: "Creator community platform, desktop to mobile | Communi"
 keywords: [saas, dashboard, analytics, community, platform, admin, b2b, web app]
 image: /uploads/communi-screen.webp
 preview: /uploads/communi-preview.webp
@@ -13,13 +14,13 @@ featured: true
 order: 1
 platform: Web app and native mobile app
 scope: Strategy, product design, UI/UX, UX copy, design system, web platform and mobile app
-challengeTitle: Confronting the fragmentation crisis in community management
+challengeTitle: Discord, Teachable and a pile of tools to run one community
 challenge: |-
   Creators were running their business across a fragmented ecosystem: Discord for community, Teachable for courses, and separate tools for billing and analytics. That software patchwork created real friction.
 
-  Cognitive overload. Densely packed interfaces caused feature fatigue, making it hard for creators to focus on essential management tasks and community goals.
+  Too much on every screen. Crowded interfaces made it hard for creators to find the few tasks that actually mattered.
 
-  Fragmented insights. Engagement metrics and revenue tracking lived apart, so creators could not see the real-time financial health of their business.
+  Numbers in different places. Engagement and revenue lived apart, so creators could not see the real-time financial health of their business.
 approachTitle: One calm command center for the whole business
 approach: |-
   A minimalist command center: a high-contrast, content-first interface that uses purposeful whitespace to remove distractions and streamline creator workflows.

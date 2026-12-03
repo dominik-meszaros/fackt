@@ -3,6 +3,7 @@
 name: FireCut
 service: Product design
 category: product
+headline: "One clear flow instead of 12 tools in a flat grid"
 summary: A UX redesign of an AI editing plugin for Premiere Pro, turning a flat grid of 12 tools into one clear flow, starting from 100 cancellation responses.
 seoTitle: "AI video editing plugin UX redesign | FireCut case study"
 keywords: [firecut, ai, video editing, premiere pro, plugin, ux redesign, product design, churn, information architecture, user flows, design system, saas, creator tools]

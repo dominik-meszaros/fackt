@@ -2,6 +2,7 @@
 name: Promote.fun
 service: Product design
 category: product
+headline: "A creator dashboard that feels like a game"
 summary: "How the Promote.fun app works for creators: earnings, campaigns and growth in one dashboard, designed to feel like a game. The full product design case study."
 seoTitle: "Promote.fun app: inside the creator dashboard design"
 keywords: [dashboard, saas, creator, influencer, marketing, gamification, earnings, campaigns, mobile, web app, dark mode]

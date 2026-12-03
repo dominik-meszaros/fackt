@@ -24,6 +24,7 @@ import PhoneBar from '../components/home/PhoneBar.astro';
 import ProofRow from '../components/home/ProofRow.astro';
 import EndCta from '../components/home/EndCta.astro';
 import Standing from '../components/home/Standing.astro';
+import HomeFaq from '../components/home/HomeFaq.astro';
 
 import { publishedPosts } from '../data/blog';
 const hasNotes = (await publishedPosts()).length > 0;
@@ -36,10 +37,14 @@ const stage = stageCategories.flatMap((c, ci) => c.slides.filter((s) => bySlug.h
 const featured = all.filter((p) => p.featured).slice(0, 6);
 const quotes = (await getCollection('quotes')).sort(byOrder).map((e) => e.data);
 const videos = (await getCollection('videos')).sort(byOrder).map((e) => e.data);
-const reviews = (await getCollection('reviews')).sort(byOrder).map((e) => e.data);
+const reviews = (await getCollection('reviews')).sort(byOrder).map((e) => e.data).filter((r) => r.home);
 // Structured answers for search engines and AI assistants: the "ask anything" answers on the homepage as a FAQ.
 import { homeSettings } from '../data/settings';
-const faqLd = (homeSettings.ask as any[]).filter((a) => a.type === 'answer' && a.answer);
+const growthFaq = [
+  { question: 'Do you also do SEO, AEO and conversion work?', answer: 'Yes. We help SaaS products get found on Google and in AI answers like ChatGPT, Perplexity and Google AI, and turn more visitors into signups with conversion fixes and A/B tests. The same team designs and ships the pages.' },
+  { question: 'What is the difference between SEO and AEO?', answer: 'SEO gets your pages ranked in Google results. AEO, answer engine optimization, gets your product named and linked when people ask an AI assistant for a tool like yours.' },
+];
+const faqLd = [...(homeSettings.ask as any[]).filter((a) => a.type === 'answer' && a.answer), ...growthFaq];
 const schema = faqLd.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqLd.map((a) => ({ '@type': 'Question', name: a.question, acceptedAnswer: { '@type': 'Answer', text: a.answer } })) }] : [];
 ---
 <Base lcp={featured[0]?.preview ?? featured[0]?.image} schema={schema}>
@@ -62,6 +67,7 @@ const schema = faqLd.length ? [{ '@context': 'https://schema.org', '@type': 'FAQ
       <Pricing variant="c" />
       <Step />
       {hasNotes && <><Notes /><Step /></>}
+      <HomeFaq items={faqLd} />
       <EndCta variant="c" />
     </main>
     <Footer />

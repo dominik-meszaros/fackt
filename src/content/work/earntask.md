@@ -3,6 +3,7 @@
 name: EarnTask
 service: Web design
 category: web
+headline: "A paid tasks page people can trust, designed in two weeks"
 summary: "What EarnTask.io is, how its paid social media tasks work, and how we designed a landing page that makes earning feel clear and trustworthy, in two weeks."
 seoTitle: "EarnTask.io: how the paid tasks app works, design case study"
 keywords: [website, landing page, web design, earn, rewards, social media, tasks, fintech, responsive]

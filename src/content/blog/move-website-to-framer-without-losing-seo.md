@@ -1,6 +1,6 @@
 ---
 title: "Moving your SaaS site to Framer without losing Google rankings"
-seoTitle: "Move a website to Framer without losing Google rankings"
+seoTitle: "Move to Framer without losing Google rankings"
 description: "A step by step plan for moving a SaaS website to Framer while keeping your search traffic: URL map, redirects, metadata, and the checks we run after launch."
 category: Framer
 cover: /uploads/blog/cover-17.webp

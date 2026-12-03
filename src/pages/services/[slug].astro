@@ -91,7 +91,7 @@ const reads = (readMap[page.slug] ?? []).map((id) => posts.find((x) => x.id === 
             {work.map((p, i) => (
               <a href={`/work/${p.slug}`}>
                 <div class:list={['im', { ph: p.imageKind === 'phone' }]}>
-                  <img src={p.image} alt={`${p.name}, ${p.service.toLowerCase()} by Fackt`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                  <img src={p.image} alt={`${p.name}, ${p.service.replace(/^./, (c) => c.toLowerCase())} by Fackt`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
                 </div>
                 <span><b>{p.name}</b> <span class="mu">&#183; {p.service}</span></span>
               </a>

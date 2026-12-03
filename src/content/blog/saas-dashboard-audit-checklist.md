@@ -1,6 +1,6 @@
 ---
 title: "The SaaS dashboard audit: 12 things we check first"
-description: "The checklist we run before we touch a pixel, and how to run it on your own product in an afternoon."
+description: "The 12 point checklist we run on a SaaS dashboard before we touch a pixel, and how to run the same audit on your own product in an afternoon."
 category: Audit
 cover: /uploads/blog/cover-02.webp
 date: 2026-10-26

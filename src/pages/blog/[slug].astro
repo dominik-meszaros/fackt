@@ -28,7 +28,7 @@ const dateLabel = p.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'l
 const faqLd = p.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
 const schema = [...faqLd,
   { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, url, datePublished: p.date.toISOString(), image: new URL(p.cover, site.url).toString(),
-    author: { '@type': 'Person', name: 'Dominik Mészáros', url: site.url }, publisher: { '@type': 'Organization', name: 'Fackt', url: site.url } },
+    author: { '@type': 'Person', '@id': 'https://fackt.io/about#dom', name: 'Dominik Mészáros', url: 'https://fackt.io/about' }, publisher: { '@type': 'Organization', name: 'Fackt', url: site.url } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Fackt', item: site.url },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog', site.url).toString() },

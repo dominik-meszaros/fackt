@@ -28,7 +28,7 @@ const ld = {
   address: { '@type': 'PostalAddress', addressCountry: 'SK' },
   logo: new URL('/icon-512.png', site.url).toString(),
   image: new URL('/og/home.jpg', site.url).toString(),
-  founder: { '@type': 'Person', name: 'Dominik Mészáros' },
+  founder: { '@type': 'Person', '@id': 'https://fackt.io/about#dom', name: 'Dominik Mészáros', url: 'https://fackt.io/about' },
   sameAs: site.socials.map((s) => s.href),
 };
 const web = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url };

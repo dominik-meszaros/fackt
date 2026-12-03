@@ -136,7 +136,7 @@ import sketch from '../generated/sketch.json';
               <h3>{g.title}</h3>
               <span class="iw">{g.items.map((p, j) => <>{j > 0 && <span class="sep">/</span>}<a href={`/work/${p.slug}`} data-img={p.img}>{p.name}</a></>)}</span>
               <span class="ic">{g.items.length} {g.items.length === 1 ? 'project' : 'projects'}</span>
-              <span class="thumbs">{g.items.map((p) => <a href={`/work/${p.slug}`}><img src={p.img} alt={`${p.name}, ${p.service.toLowerCase()} by Fackt`} loading="lazy" decoding="async" /></a>)}</span>
+              <span class="thumbs">{g.items.map((p) => <a href={`/work/${p.slug}`}><img src={p.img} alt={`${p.name}, ${p.service.replace(/^./, (c) => c.toLowerCase())} by Fackt`} loading="lazy" decoding="async" /></a>)}</span>
             </li>
           ))}
         </ol>
