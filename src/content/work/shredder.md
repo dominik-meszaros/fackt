@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for shredder: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Shredder
 service: Brand and mobile app design
 category: mobile

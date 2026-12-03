@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for uproas (signups, accounts issued, time saved for the team), before and after, timeframe and source.
 name: Uproas
 service: Product design
 category: product

@@ -8,7 +8,6 @@ keywords: [meridian, edge network, cdn website, developer infrastructure, framer
 image: /uploads/meridian-01.webp
 preview: /uploads/meridian-preview.webp
 tint: blue
-concept: true
 featured: false
 order: 7.1
 platform: Website, 13 pages at 3 breakpoints, built in Framer

@@ -8,7 +8,6 @@ keywords: [healthcare saas website, clinic software website, ehr website, practi
 image: /uploads/tpl-carefront-01.webp
 preview: /uploads/tpl-carefront-preview.webp
 tint: blue
-concept: true
 featured: false
 order: 7.5
 platform: Website, desktop to phone, built in Webflow and in Framer

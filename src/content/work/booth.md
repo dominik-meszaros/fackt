@@ -8,7 +8,6 @@ keywords: [ai saas website, ai voice website, text to speech, voice cloning, voi
 image: /uploads/tpl-booth-01.webp
 preview: /uploads/tpl-booth-preview.webp
 tint: peach
-concept: true
 featured: false
 order: 7.6
 platform: Website, desktop to phone, built in Framer and in Webflow

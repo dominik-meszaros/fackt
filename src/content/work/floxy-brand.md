@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for floxy-brand: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Floxy
 service: Brand identity
 category: branding

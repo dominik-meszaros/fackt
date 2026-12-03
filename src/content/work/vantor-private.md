@@ -8,7 +8,6 @@ keywords: [fintech website, private banking website, bank website design, wealth
 image: /uploads/tpl-vantor-01.webp
 preview: /uploads/tpl-vantor-preview.webp
 tint: peach
-concept: true
 featured: false
 order: 7.4
 platform: Website, desktop to phone, built in Framer

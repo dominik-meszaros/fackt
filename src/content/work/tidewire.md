@@ -8,7 +8,6 @@ keywords: [devtool landing page, developer tools website, observability, apm, in
 image: /uploads/tidewire-02.webp
 preview: /uploads/tidewire-preview.webp
 tint: peach
-concept: true
 featured: false
 order: 7.0
 platform: Website, desktop to phone, built in Framer

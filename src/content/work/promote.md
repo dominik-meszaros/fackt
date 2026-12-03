@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for promote: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Promote.fun
 service: Branding
 category: branding

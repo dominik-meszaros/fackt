@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for communi: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Communi
 service: Product design
 category: product

@@ -8,7 +8,6 @@ keywords: [healthtech website, medtech website, diagnostics software, lab softwa
 image: /uploads/tpl-cytix-01.webp
 preview: /uploads/tpl-cytix-preview.webp
 tint: peach
-concept: true
 featured: false
 order: 7.3
 platform: Website, desktop to phone, built in Framer

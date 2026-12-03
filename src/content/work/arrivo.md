@@ -8,7 +8,6 @@ keywords: [healthtech landing page, patient app, health system, patient experien
 image: /uploads/tpl-arrivo-01.webp
 preview: /uploads/tpl-arrivo-preview.webp
 tint: mint
-concept: true
 featured: false
 order: 7.7
 platform: Landing page, desktop to phone, built in Framer

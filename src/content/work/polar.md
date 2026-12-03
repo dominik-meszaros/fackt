@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for polar: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Polar
 service: Ad creative and art direction
 category: branding

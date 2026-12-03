@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for flashloop: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Flashloop
 service: Brand identity
 category: branding

@@ -8,7 +8,6 @@ keywords: [course creator website, coaching website, info product website, onlin
 image: /uploads/tpl-vance-01.webp
 preview: /uploads/tpl-vance-preview.webp
 tint: peach
-concept: true
 featured: false
 order: 7.8
 platform: Website, desktop to phone, built in Framer

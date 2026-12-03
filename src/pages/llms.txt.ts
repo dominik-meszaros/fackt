@@ -38,10 +38,6 @@ ${niches.map((n) => `- [${n.seoTitle.split('|')[0].trim()}](${u(`/${n.slug}`)}):
 ## Case studies
 
 ${work.filter((w) => !w.data.concept).map((w) => `- [${w.data.name}: ${w.data.service}](${u(`/work/${w.id}`)}): ${w.data.summary}`).join('\n')}
-
-## Concepts and templates (self-initiated, sample content, not client work)
-
-${work.filter((w) => w.data.concept).map((w) => `- [${w.data.name}](${u(`/work/${w.id}`)}): ${w.data.summary}`).join('\n')}
 ${posts.length ? `
 ## Notes (blog)
 

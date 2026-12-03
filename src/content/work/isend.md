@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for isend: before, after, timeframe and source (client or platform reported). Never invent one.
 name: iSend
 service: Landing page design
 category: web

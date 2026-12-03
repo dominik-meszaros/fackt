@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for communi-mobile: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Communi
 service: Mobile app
 category: mobile

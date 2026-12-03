@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for kindscore: before, after, timeframe and source (client or platform reported). Never invent one.
 name: KindScore
 service: Mobile app and branding
 category: mobile

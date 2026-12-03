@@ -161,7 +161,6 @@ export const servicePages: ServicePage[] = [
     ],
   },
   {
-    // TODO(Dom): confirm prices or a growth package. Until then it uses the same $5,000 project floor and $6,900 retainer as every service.
     slug: 'growth',
     seoTitle: 'SaaS SEO, AEO and CRO: get found and convert | Fackt',
     seoDescription:

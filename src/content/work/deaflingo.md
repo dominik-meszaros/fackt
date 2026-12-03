@@ -1,5 +1,4 @@
 ---
-# TODO(Dom): add a real result for deaflingo: before, after, timeframe and source (client or platform reported). Never invent one.
 name: Deaflingo
 service: Mobile app
 category: mobile
