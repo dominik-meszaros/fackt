@@ -94,7 +94,9 @@ import SketchSteps from '../components/sections/SketchSteps.astro';
             <div class="done" hidden data-audit-done>
               <span class="pm" aria-hidden="true"><b>RECEIVED</b><small>FACKT, {site.location.toUpperCase()}</small></span>
               <p>{audit.success}</p>
-              <a class="m-btn lt" href="/">Back to the homepage</a>
+              <p class="nx">Want the findings live instead of waiting? Pick a time and Dom walks you through them on a 30 minute call.</p>
+              <a class="m-btn dk" href="/book" data-audit-book data-journey="Audit sent: book the walkthrough">Book the walkthrough call</a>
+              <a class="aud-home" href="/">Back to the homepage</a>
             </div>
           </section>
         </div>
@@ -213,6 +215,8 @@ import SketchSteps from '../components/sections/SketchSteps.astro';
   .sm { margin: 10px 0 0; font-size: 12px; color: #8a8a86; text-align: center; min-height: 1em; }
   .done { padding: 28px 4px 8px; text-align: center; }
   .done[hidden] { display: none; }
+  .done .nx { margin: 0 auto 16px; max-width: 340px; font-size: 14px; color: #6a6a66; }
+  .done .aud-home { display: block; margin-top: 14px; font-size: 13.5px; color: #6a6a66; }
   .pm { display: inline-block; transform: rotate(-8deg); border: 2px solid #111; border-radius: 2px; padding: 6px 14px; font-family: 'Geist Mono', monospace; }
   .pm b { display: block; font-size: 20px; font-weight: 500; letter-spacing: .14em; }
   .pm small { display: block; font-size: 9px; letter-spacing: .08em; margin-top: 2px; }
@@ -373,6 +377,9 @@ import SketchSteps from '../components/sections/SketchSteps.astro';
       const res = await fetch('/api/form', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
       if (!res.ok) throw new Error(String(res.status));
       form.hidden = true;
+      const prod = (form.elements.namedItem('product') as HTMLInputElement | null)?.value || '';
+      const bk = document.querySelector<HTMLAnchorElement>('[data-audit-book]');
+      if (bk && prod) bk.href = '/book?notes=' + encodeURIComponent('Walk me through the audit of ' + prod);
       if (done) { done.hidden = false; done.querySelector('a')?.focus(); }
     } catch {
       btn.disabled = false; btn.textContent = label;

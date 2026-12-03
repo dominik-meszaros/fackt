@@ -1,13 +1,15 @@
 ---
 title: "How much it costs to design and build an iOS app, and what moves the price"
-seoTitle: "iOS app design and development cost (2026)"
-description: "Quotes for the same app idea can differ ten times. The difference is almost never the screens. It is five decisions most founders have not made yet."
+seoTitle: "How much does iOS app development cost in 2026?"
+description: "What it costs to design and develop an iOS app in 2026 with a freelancer, a studio or an agency, from a simple one flow app to a subscription app with accounts, and the five decisions that move the price."
 category: Pricing
 cover: /uploads/blog/cover-13.webp
 date: 2026-11-08
 draft: false
 related: dozy
 faq:
+  - q: "How much does it cost to develop an iOS app?"
+    a: "A simple iOS app with one core flow and no backend takes about 200 to 350 hours to design and build: roughly $8,000 to $31,500 with a freelancer, $18,000 to $52,500 with a specialist studio and $30,000 to $87,500 with a large agency. A subscription app with accounts and sync takes about 400 to 700 hours, so roughly double."
   - q: "How much does it cost to design an iOS app?"
     a: "It depends on how many flows the app has, whether you need a brand, and whether the same team also builds it. At Fackt, app projects start at $5,000 as a fixed project, and ongoing design is $6,900 a month."
   - q: "What makes an iOS app more expensive to build?"
@@ -19,6 +21,18 @@ faq:
 You ask three studios to quote your app idea and get three numbers that have nothing in common. One is a few thousand, one is ten times that, one wants a discovery phase before they will say anything. They are probably all honest. They are just pricing different apps, because the brief left five decisions open.
 
 **The price of an app is not set by the number of screens. It is set by five decisions: how many core flows, whether there is a backend, how you charge, which system features you use, and how many languages you ship in.** Make those decisions first and quotes start to agree.
+
+## The short answer
+
+These ranges come from the hours each kind of app usually takes, at about $40 to $90 an hour for a freelancer, $90 to $150 for a specialist studio and $150 to $250 for a large agency. Treat them as a way to check a quote, not as a quote.
+
+| Scope | Freelancer | Specialist studio | Large agency |
+| --- | --- | --- | --- |
+| Design only, no build (60 to 150 hours) | $2,400 to $13,500 | $5,400 to $22,500 | $9,000 to $37,500 |
+| Simple app, one core flow, no backend (200 to 350 hours) | $8,000 to $31,500 | $18,000 to $52,500 | $30,000 to $87,500 |
+| Subscription app with accounts and sync (400 to 700 hours) | $16,000 to $63,000 | $36,000 to $105,000 | $60,000 to $175,000 |
+
+An iPad version, an Android version or a web dashboard each add to these. The rest of this note is about where an idea lands in the table, because that is set by five decisions, not by the number of screens.
 
 Here is how each one moves the price, with our own apps as reference.
 
