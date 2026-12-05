@@ -11,7 +11,7 @@ export async function GET() {
   const free = (await getCollection('free')).filter((f) => !f.data.draft);
   const products = (await getCollection('products')).filter((p) => !p.data.draft);
   const pages: [string, string, string?][] = [
-    ['/', '1.0'], ['/work', '0.9'], ['/services', '0.9'], ['/who-we-work-with', '0.8'], ['/audit', '0.8'], ['/roast', '0.6'], ['/book', '0.8'], ['/privacy', '0.3'], ['/tools/app-store-screenshot-sizes', '0.7'], ['/tools/saas-website-cost-calculator', '0.7'], ['/tools/saas-landing-page-checklist', '0.7'], ['/industries', '0.7'], ['/compare', '0.7'], ['/about', '0.7'], ['/recent', '0.6'],
+    ['/', '1.0'], ['/work', '0.9'], ['/services', '0.9'], ['/who-we-work-with', '0.8'], ['/audit', '0.8'], ['/roast', '0.6'], ['/book', '0.8'], ['/privacy', '0.3'], ['/tools/app-store-screenshot-sizes', '0.7'], ['/tools/saas-website-cost-calculator', '0.7'], ['/tools/saas-landing-page-checklist', '0.7'], ['/tools/churn-reason-tagger', '0.7'], ['/industries', '0.7'], ['/compare', '0.7'], ['/about', '0.7'], ['/recent', '0.6'],
     ...servicePages.map((s) => [`/services/${s.slug}`, '0.8'] as [string, string]),
     ...niches.map((n) => [`/${n.slug}`, '0.8'] as [string, string]),
     ...work.map((w) => [`/work/${w.id}`, '0.7'] as [string, string]),

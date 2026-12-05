@@ -71,6 +71,8 @@ The second version of each brief is something a designer can act on tomorrow, an
 3. Read each one and tag it. Do not discuss, do not skip the rude ones. One tag each.
 4. Count the tags. Look at the biggest design tag and read its quotes again, one after another.
 
+Want to skip the counting? Paste them into our free [churn reason tagger](/tools/churn-reason-tagger): it tags each reason with this map and shows how many point at design, right in your browser.
+
 If you have no cancellation reasons at all, add one optional free text question to your cancel flow: "What made you cancel?" In a month you will have your first 50.
 
 ## Why this is hard to see from the inside

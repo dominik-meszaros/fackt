@@ -1,0 +1,228 @@
+---
+// Free tool: cancellation reason tagger. Paste churn reasons, each one gets one of five tags from the
+// churn tag map (see the note "Read your cancellation reasons before you redesign anything"), and the tool
+// shows how many point at design. Runs fully in the browser: nothing is sent or stored.
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../data/site';
+import '../../styles/faq.css';
+
+const tags = [
+  { id: 'find', name: "Can't find it", design: true, text: 'The product does it, they never found where.' },
+  { id: 'figure', name: "Can't figure it out", design: true, text: 'They looked around and did not know where to start.' },
+  { id: 'work', name: 'Too much work', design: true, text: 'Too many steps, rigid settings, slow every time.' },
+  { id: 'price', name: 'Not worth the price', design: false, text: 'They understood it and decided it costs too much.' },
+  { id: 'need', name: "Don't need it anymore", design: false, text: 'The project ended, the team changed, life moved on.' },
+];
+const faq = [
+  { q: 'How do you analyze SaaS cancellation reasons?', a: 'Give every response one main tag (can\'t find it, can\'t figure it out, too much work, not worth the price, don\'t need it anymore), keep the exact words next to it, then count. The biggest tag is your next project.' },
+  { q: 'How accurate is the automatic tagging?', a: 'It is a first pass based on the words people use, so read the list and fix any tag that is wrong with the dropdown next to it. A human read is still the point: the tool only saves you the counting.' },
+  { q: 'Is my data sent anywhere?', a: 'No. Everything runs in your browser. The reasons you paste are not sent, saved or seen by anyone, including us.' },
+];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Cancellation reason tagger', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, url: new URL('/tools/churn-reason-tagger', site.url).toString(), publisher: { '@type': 'Organization', name: 'Fackt', url: site.url } },
+];
+---
+<Base title="Churn reason tagger: is your churn a design problem? | Fackt" description="Paste your SaaS cancellation reasons and see how many point at design: can't find it, can't figure it out or too much work. Free, runs in your browser.">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Nav />
+  <main class="tl">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Fackt</a><span>/</span><b aria-current="page">Churn reason tagger</b></nav>
+    <header class="top">
+      <span class="eb">Free tool</span>
+      <h1>Are your cancellations a design problem?</h1>
+      <p>Paste the reasons people gave when they cancelled, one per line. Each one gets a tag from our churn tag map, and you see how many of them design could fix. When we did this for FireCut, 68 of 100 pointed at design.</p>
+    </header>
+
+    <div class="wrap" data-tagger>
+      <div class="in">
+        <label class="lbl" for="reasons">Cancellation reasons, one per line</label>
+        <textarea id="reasons" rows="12" spellcheck="false" placeholder="e.g. too complicated, I never knew where to start" data-input></textarea>
+        <div class="acts">
+          <button type="button" class="m-btn dk" data-run>Tag my reasons</button>
+          <button type="button" class="ln" data-sample>Try with example reasons</button>
+          <span class="priv">Runs in your browser. Nothing is sent or saved.</span>
+        </div>
+        <ol class="rows" data-rows hidden></ol>
+        <button type="button" class="ln cp" data-copy hidden>Copy as CSV</button>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <span class="h">Why they left</span>
+        {tags.map((t) => (
+          <div class:list={['r', { dim: !t.design }]} data-tag={t.id}><span>{t.name.toLowerCase()}</span><b data-n>0</b></div>
+        ))}
+        <div class="r dim"><span>not tagged yet</span><b data-other>0</b></div>
+        <div class="tot"><span>design</span><b><span data-design>0</span> / <span data-total>0</span></b></div>
+        <p class="vd" data-verdict>Paste your reasons to see the split.</p>
+        <p class="fix" data-fix hidden>Fix first: <b data-fixname></b>. <a data-fixlink href="/audit">See how</a></p>
+        <a class="m-btn dk cta" href="/audit" data-journey="churn tagger: free audit">Find the screens behind it, free</a>
+        <small class="note">Send us your product: a video walkthrough and a written list of fixes, within 2 days.</small>
+      </aside>
+    </div>
+
+    <section class="map">
+      <h2>The churn tag map</h2>
+      <p class="sub">Five tags are enough. The first three are design problems, fixable without changing your price or your roadmap.</p>
+      <div class="tags">
+        {tags.map((t, i) => (
+          <div class:list={['tg', { d: t.design }]}><i>{String(i + 1).padStart(2, '0')}</i><b>{t.name}</b><span>{t.text}</span><em>{t.design ? 'Design' : 'Not design'}</em></div>
+        ))}
+      </div>
+    </section>
+
+    <section class="faq-sec">
+      <h2>Cancellation reasons, answered</h2>
+      <div class="faq">{faq.map((f, i) => (<details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>))}</div>
+      <p class="more">The full method, with FireCut's 100 reasons: <a href="/blog/read-cancellation-reasons-before-redesign">read your cancellation reasons before you redesign anything</a>.</p>
+    </section>
+  </main>
+  <Footer />
+</Base>
+<style>
+  .tl { width: min(1120px, 100% - 32px); margin: 0 auto; padding-bottom: 64px; }
+  .crumb { display: flex; gap: 8px; padding-top: 40px; font-size: 13px; color: #8a8a86; }
+  .crumb a { color: inherit; text-decoration: none; } .crumb b { color: #111; font-weight: 400; }
+  .top { padding: 24px 0 32px; max-width: 720px; }
+  .eb { display: block; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #8a8a86; }
+  h1 { margin: 10px 0 0; font-family: var(--m-serif); font-weight: 400; font-size: 52px; line-height: 1.04; letter-spacing: -.02em; }
+  .top p { margin: 14px 0 0; font-size: 17px; color: #3f3f3f; }
+  .wrap { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+  .lbl { display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+  textarea { width: 100%; box-sizing: border-box; padding: 16px; border: 0; border-radius: 4px; box-shadow: inset 0 0 0 1px #c8c8c4; background: #fff; font: 15px/1.6 Geist, system-ui, sans-serif; color: #111; resize: vertical; }
+  textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px #111; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 14px; }
+  .acts .m-btn { height: 44px; padding: 0 18px; font-size: 14.5px; }
+  .ln { all: unset; cursor: pointer; font-size: 14px; border-bottom: 1px solid #111; }
+  .priv { font-size: 12.5px; color: #8a8a86; }
+  .rows { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid #dcdcd8; }
+  .rows :global(li) { display: grid; grid-template-columns: 1fr 190px; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #ececea; font-size: 14.5px; }
+  .rows :global(li q) { color: #3f3f3f; quotes: '\201C' '\201D'; }
+  .rows :global(select) { width: 100%; height: 34px; padding: 0 8px; border: 0; border-radius: 3px; box-shadow: inset 0 0 0 1px #c8c8c4; background: #fff; font: 500 13px Geist, system-ui, sans-serif; color: #111; }
+  .rows :global(li.d select) { box-shadow: inset 0 0 0 1.5px #3b37d4; color: #3b37d4; }
+  .rows :global(li.u select) { color: #8a8a86; }
+  .cp { margin-top: 14px; }
+  .card { position: sticky; top: 88px; padding: 28px 26px 24px; background: #f8f7f5; border: 2px solid #111; display: grid; gap: 0; }
+  .card .h { font: 500 12px 'Geist Mono', ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; color: #6a6a66; margin-bottom: 6px; }
+  .r { display: flex; justify-content: space-between; padding: 12px 0 10px; border-bottom: 1.5px dotted #9a9a96; font: 400 15px 'Geist Mono', ui-monospace, monospace; }
+  .r.dim { color: #8a8a86; }
+  .r b, .tot b { font-weight: 500; }
+  .tot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 2px solid #111; font: 500 17px 'Geist Mono', ui-monospace, monospace; }
+  .tot b { padding: 4px 10px; border-radius: 50%; box-shadow: 0 0 0 1.8px #3b37d4; }
+  .vd { margin: 16px 0 0; font-family: var(--m-serif); font-size: 21px; line-height: 1.25; color: #3b37d4; }
+  .fix { margin: 8px 0 0; font-size: 14px; color: #3f3f3f; } .fix b { font-weight: 500; color: #111; } .fix a { color: #111; }
+  .cta { margin-top: 18px; text-align: center; justify-content: center; }
+  .note { margin-top: 8px; color: #8a8a86; font-size: 12.5px; text-align: center; }
+  .map { margin-top: 80px; }
+  .map h2, .faq-sec h2 { font-family: var(--m-serif); font-weight: 400; font-size: 34px; margin: 0; }
+  .sub { margin: 8px 0 0; color: #6a6a66; }
+  .tags { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 24px; }
+  .tg { display: flex; flex-direction: column; padding: 18px; border-radius: 4px; box-shadow: inset 0 0 0 1px #dcdcd8; }
+  .tg.d { box-shadow: inset 0 0 0 1.5px #3b37d4; }
+  .tg i { font: 500 12px 'Geist Mono', ui-monospace, monospace; font-style: normal; color: #8a8a86; }
+  .tg b { margin-top: 8px; font-weight: 500; font-size: 15px; }
+  .tg span { margin-top: 6px; font-size: 13.5px; color: #6a6a66; }
+  .tg em { margin-top: auto; padding-top: 14px; font-style: normal; font-size: 12px; font-weight: 500; color: #8a8a86; }
+  .tg.d em { color: #3b37d4; }
+  .faq-sec { margin-top: 72px; max-width: 760px; }
+  .faq { margin-top: 12px; }
+  .faq summary { cursor: pointer; padding: 16px 32px 16px 0; font-weight: 500; border-top: 1px solid #ececea; list-style: none; }
+  .faq p { margin: 0 0 16px; color: #3f3f3f; }
+  .more { color: #3f3f3f; } .more a { color: #111; }
+  @media (max-width: 900px) { .tags { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) {
+    h1 { font-size: 36px; }
+    .wrap { grid-template-columns: 1fr; }
+    .card { position: static; }
+    .rows :global(li) { grid-template-columns: 1fr; gap: 8px; }
+  }
+  @media (max-width: 560px) { .tags { grid-template-columns: 1fr; } }
+</style>
+<script>
+  type Tag = 'find' | 'figure' | 'work' | 'price' | 'need' | 'other';
+  const NAMES: Record<Tag, string> = { find: "Can't find it", figure: "Can't figure it out", work: 'Too much work', price: 'Not worth the price', need: "Don't need it anymore", other: 'Not tagged' };
+  const DESIGN: Tag[] = ['find', 'figure', 'work'];
+  const LINKS: Partial<Record<Tag, [string, string]>> = {
+    figure: ['/blog/saas-onboarding-first-win', 'a clear first win in onboarding'],
+    work: ['/blog/saas-dashboard-audit-checklist', 'fewer steps and better defaults'],
+    find: ['/blog/saas-dashboard-audit-checklist', 'navigation that matches the job'],
+  };
+  // First pass by the words people use. Order matters: the first match wins.
+  const RULES: [Tag, RegExp][] = [
+    ['need', /\b(no longer need|don'?t need|do not need|not need|project (ended|finished|is over|done)|no longer using|stopp?ed using|switch(ed|ing) jobs?|left the company|clos(ed|ing) (the )?(business|company)|ended|season|temporar|one.?time|finished|done with)\b/i],
+    ['price', /\b(expensive|price|pricing|cost|costs|afford|cheaper|budget|money|too much \$|per month|subscription fee|overpriced|not worth)\b|\$/i],
+    ['find', /\b(couldn'?t find|can'?t find|cannot find|could not find|didn'?t know (you|it) (had|could)|where is|wasn'?t sure where|hidden|didn'?t see|missing( a)? feature|doesn'?t have|does not have|wish it had|no option|lack(s|ing)?)\b/i],
+    ['figure', /\b(confus|complicat|complex|didn'?t understand|did not understand|hard to (use|understand|learn|figure)|learning curve|overwhelm|lost|don'?t know how|didn'?t know how|not intuitive|unintuitive|where to start|onboarding|steep)\w*/i],
+    ['work', /\b(too many (steps|clicks)|slow|tedious|manual|takes? (too )?long|time.?consuming|clunky|rigid|settings|workflow|annoying|every time|repetitive|friction|buggy|bugs?|crash\w*|glitch\w*|laggy)\b/i],
+  ];
+  const SAMPLE = [
+    'Too complicated, I never knew where to start',
+    'Too expensive for what we use',
+    'Every edit takes too many steps',
+    'Could not find how to export to our format',
+    'The project we needed it for ended',
+    'Settings are hidden and the defaults never fit',
+    'Did not understand the dashboard',
+    'Switched to a cheaper tool',
+    'Too slow to do the same thing every day',
+    'I wish it had a way to share with my team',
+  ].join('\n');
+
+  const root = document.querySelector<HTMLElement>('[data-tagger]')!;
+  const input = root.querySelector<HTMLTextAreaElement>('[data-input]')!;
+  const list = root.querySelector<HTMLOListElement>('[data-rows]')!;
+  const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+  let items: { text: string; tag: Tag }[] = [];
+
+  const guess = (t: string): Tag => (RULES.find(([, re]) => re.test(t))?.[0] ?? 'other');
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  function tally() {
+    const count = (t: Tag) => items.filter((i) => i.tag === t).length;
+    root.querySelectorAll<HTMLElement>('[data-tag]').forEach((el) => (el.querySelector('[data-n]')!.textContent = String(count(el.dataset.tag as Tag))));
+    root.querySelector('[data-other]')!.textContent = String(count('other'));
+    const design = items.filter((i) => DESIGN.includes(i.tag)).length;
+    const total = items.length;
+    root.querySelector('[data-design]')!.textContent = String(design);
+    root.querySelector('[data-total]')!.textContent = String(total);
+    const share = total ? design / total : 0;
+    root.querySelector('[data-verdict]')!.textContent = !total ? 'Paste your reasons to see the split.'
+      : share >= 0.5 ? `${Math.round(share * 100)}% of your cancellations point at design. That is fixable without touching your price.`
+      : share >= 0.25 ? `${Math.round(share * 100)}% point at design. Worth fixing before you change price or roadmap.`
+      : 'Most reasons are not about design. Check the untagged ones and price first.';
+    const top = DESIGN.map((t) => [t, count(t)] as const).sort((a, b) => b[1] - a[1])[0];
+    const fix = root.querySelector<HTMLElement>('[data-fix]')!;
+    fix.hidden = !total || top[1] === 0;
+    if (!fix.hidden) {
+      root.querySelector('[data-fixname]')!.textContent = NAMES[top[0]].toLowerCase();
+      const l = LINKS[top[0]]!;
+      const a = root.querySelector<HTMLAnchorElement>('[data-fixlink]')!;
+      a.href = l[0]; a.textContent = `Read about ${l[1]}`;
+    }
+  }
+
+  function render() {
+    list.hidden = copyBtn.hidden = items.length === 0;
+    list.innerHTML = items.map((it, i) => `<li class="${DESIGN.includes(it.tag) ? 'd' : it.tag === 'other' ? 'u' : ''}"><q>${esc(it.text)}</q><select data-i="${i}" aria-label="Tag">${(Object.keys(NAMES) as Tag[]).map((t) => `<option value="${t}"${t === it.tag ? ' selected' : ''}>${NAMES[t]}</option>`).join('')}</select></li>`).join('');
+    tally();
+  }
+
+  function run() {
+    items = input.value.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 500).map((text) => ({ text, tag: guess(text) }));
+    render();
+  }
+
+  root.querySelector('[data-run]')!.addEventListener('click', run);
+  root.querySelector('[data-sample]')!.addEventListener('click', () => { input.value = SAMPLE; run(); });
+  list.addEventListener('change', (e) => {
+    const s = e.target as HTMLSelectElement;
+    items[Number(s.dataset.i)].tag = s.value as Tag;
+    render();
+  });
+  copyBtn.addEventListener('click', async () => {
+    const csv = 'reason,tag\n' + items.map((i) => `"${i.text.replace(/"/g, '""')}",${NAMES[i.tag]}`).join('\n');
+    try { await navigator.clipboard.writeText(csv); copyBtn.textContent = 'Copied'; setTimeout(() => (copyBtn.textContent = 'Copy as CSV'), 1600); } catch {}
+  });
+</script>

@@ -33,6 +33,7 @@ ${niches.map((n) => `- [${n.seoTitle.split('|')[0].trim()}](${u(`/${n.slug}`)}):
 
 ## Free tools
 
+- [Churn reason tagger](${u('/tools/churn-reason-tagger')}): paste SaaS cancellation reasons, each gets one of five tags, and see how many point at design (runs in the browser).
 - [App Store screenshot sizes (2026)](${u('/tools/app-store-screenshot-sizes')}): every iPhone and iPad screenshot size, required sizes marked, with one tap copy.
 
 ## Case studies
