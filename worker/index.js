@@ -97,6 +97,10 @@ export default {
     if (pathname === '/api/form') {
       return request.method === 'POST' ? form.onRequestPost(ctxApi) : new Response('Method not allowed', { status: 405 });
     }
+    // The CMS (public/admin/index.html) is a folder page: it must live at /admin/ so it finds its config.yml.
+    // Keep it out of the trailing slash and .html rules below, which would bounce /admin and /admin/ forever.
+    if (pathname === '/admin' || pathname === '/admin/index.html') return Response.redirect(new URL('/admin/' + url.search, url).toString(), 301);
+    if (pathname === '/admin/') return env.ASSETS.fetch(request);
     // Old .html addresses (still in Google's index) move permanently to the clean ones, so their rankings merge.
     if (pathname.endsWith('.html') && (request.method === 'GET' || request.method === 'HEAD')) {
       const clean = pathname.replace(/(\/index)?\.html$/, '') || '/';
