@@ -13,7 +13,7 @@
   --gutter: 24px;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-spring: cubic-bezier(.3, 1.4, .4, 1);
-  --font: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Funnel Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --tint-blue: radial-gradient(60% 70% at 25% 20%, #dfe5ff 0%, rgba(223,229,255,0) 70%), radial-gradient(50% 60% at 85% 80%, #e3f2ee 0%, rgba(227,242,238,0) 70%), #f4f6fb;
@@ -109,7 +109,7 @@ button, input { font: inherit; color: inherit; }
 /* Custom dropdowns (src/scripts/dropdown.ts). The native select stays in place; only its popup is replaced. */
 select.dd-field { pointer-events: none; }
 .dd-menu { position: absolute; z-index: 90; max-height: min(360px, 60vh); overflow: auto; padding: 6px; background: #fff; border-radius: 4px;
-  box-shadow: 0 0 0 1px #111, 4px 4px 0 #111; font: 400 15px Geist, system-ui, sans-serif; color: #111; animation: dd-in .14s ease-out; }
+  box-shadow: 0 0 0 1px #111, 4px 4px 0 #111; font: 400 15px 'Funnel Sans', system-ui, sans-serif; color: #111; animation: dd-in .14s ease-out; }
 .dd-menu.dd-up { animation-name: dd-in-up; }
 .dd-list { display: flex; flex-direction: column; }
 .dd-opt { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 38px; padding: 8px 12px; border-radius: 2px; cursor: pointer; white-space: nowrap; }

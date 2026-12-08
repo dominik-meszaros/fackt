@@ -8,7 +8,7 @@
   --m-line-2: #ececea;
   --m-soft: #f2f2f0;
   --m-hard: #c8c8c4;
-  --m-serif: 'Newsreader', Georgia, serif;
+  --m-serif: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
   --m-wrap: 960px;
   --m-ease: cubic-bezier(.2, .7, .2, 1);
 }

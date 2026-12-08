@@ -188,7 +188,7 @@ const { art, title, text } = Astro.props;
   /* proof: a lonely button -> logos and a real quote next to it */
   .pf { position: absolute; inset: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
   .lgs { display: flex; gap: 8px; opacity: 0; transform: translateY(8px); transition: all .45s var(--e) .1s; } .lgs i { width: 34px; height: 10px; border-radius: 2px; background: #c8c8c4; }
-  .qt { font: 400 14px var(--m-serif); letter-spacing: 2px; text-align: center; opacity: 0; transform: translateY(8px); transition: all .45s var(--e) .25s; } .qt small { display: block; font: 400 10px Geist, sans-serif; color: #8a8a86; }
+  .qt { font: 400 14px var(--m-serif); letter-spacing: 2px; text-align: center; opacity: 0; transform: translateY(8px); transition: all .45s var(--e) .25s; } .qt small { display: block; font: 400 10px 'Funnel Sans', sans-serif; color: #8a8a86; }
   .fx:is(:hover, :focus-visible, .on) :is(.lgs, .qt) { opacity: 1; transform: none; }
 
   /* cta: vague -> specific with what happens next */

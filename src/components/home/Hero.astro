@@ -141,7 +141,7 @@ const index = {
   .hl img { display: block; height: 22px; width: auto; max-width: 120px; object-fit: contain; opacity: .42; filter: grayscale(1); transition: opacity .2s; }
   .hl li:hover img { opacity: .8; }
   @media (max-width: 720px) { .hl { margin-top: 32px; } .hl ul { gap: 14px 26px; } .hl img { height: 18px; max-width: 96px; } }
-  .v-b h1, .v-c h1 { font-size: 54px; max-width: 960px; }
+  .v-b h1, .v-c h1 { font-size: 58px; max-width: 960px; letter-spacing: -.035em; }
   .v-b .sub, .v-c .sub { max-width: 520px; font-size: 17px; }
   .like { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 16px auto 0; max-width: 620px; font-size: 13px; color: #6a6a66; }
   .like span { margin-right: 2px; }
@@ -154,7 +154,7 @@ const index = {
   .tq blockquote { margin: 0; min-height: 44px; white-space: pre-line; font-family: var(--m-serif); font-style: italic; font-size: 16.5px; line-height: 1.38; color: #111; }
   .tqb { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #ececea; }
   .tqa { display: flex; gap: 6px; }
-  .av { all: unset; cursor: pointer; box-sizing: border-box; width: 30px; height: 30px; border-radius: 2px; display: grid; place-items: center; overflow: hidden; background: #f2f2f0; color: #6a6a66; font: 500 11px Geist, system-ui, sans-serif; box-shadow: inset 0 0 0 1px #dcdcd8; transition: box-shadow .2s, color .2s; }
+  .av { all: unset; cursor: pointer; box-sizing: border-box; width: 30px; height: 30px; border-radius: 2px; display: grid; place-items: center; overflow: hidden; background: #f2f2f0; color: #6a6a66; font: 500 11px 'Funnel Sans', system-ui, sans-serif; box-shadow: inset 0 0 0 1px #dcdcd8; transition: box-shadow .2s, color .2s; }
   .av img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); opacity: .7; }
   .av:hover { color: #111; }
   .av.on { color: #fff; background: #111; box-shadow: 2px 2px 0 #c8c8c4; outline: 1.5px solid #111; outline-offset: 2px; }
@@ -165,7 +165,7 @@ const index = {
   figcaption span { color: #8a8a86; font-size: 12px; }
   .tql { margin-top: 3px; font-size: 12px; color: #111; text-underline-offset: 2px; width: fit-content; }
   .tql[hidden] { display: none; }
-  .tqn { font: 500 12px Geist, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #8a8a86; }
+  .tqn { font: 500 12px 'Funnel Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #8a8a86; }
 
   .stage { position: relative; width: min(960px, 100%); height: 480px; margin: 36px auto 0; border-radius: 4px; background: #f2f2f0; box-shadow: inset 0 0 0 1px #dcdcd8; }
   .shot { position: absolute; left: 50%; top: 52px; width: min(660px, 84%); transform: translate(-50%, 16px) scale(.98); opacity: 0; pointer-events: none; transition: opacity .5s, transform .7s var(--m-ease); }
@@ -214,7 +214,7 @@ const index = {
   .caret { display: inline-block; flex-shrink: 0; width: 1.5px; height: 17px; margin-left: 1px; background: #111; animation: caret 1s steps(1) infinite; }
   @keyframes caret { 0%, 50% { opacity: 1 } 50.01%, 100% { opacity: 0 } }
   .ask.typing .hint, .ask.focus .hint { display: none; }
-  .kb { font: 500 11px Geist, system-ui, sans-serif; color: #6a6a66; padding: 3px 6px; border-radius: 2px; box-shadow: inset 0 0 0 1px #dcdcd8, inset 0 -1px 0 #dcdcd8; }
+  .kb { font: 500 11px 'Funnel Sans', system-ui, sans-serif; color: #6a6a66; padding: 3px 6px; border-radius: 2px; box-shadow: inset 0 0 0 1px #dcdcd8, inset 0 -1px 0 #dcdcd8; }
   .go { all: unset; cursor: pointer; height: 36px; padding: 0 16px; display: grid; place-items: center; border-radius: 2px; background: #111; color: #fff; font-size: 13.5px; font-weight: 500; }
   .panel { position: absolute; left: 0; right: 0; bottom: 58px; max-height: min(460px, 70vh); overflow: auto; padding: 6px 6px 0; background: #fff; border-radius: 3px; box-shadow: 0 0 0 1px #c8c8c4, 0 24px 48px -18px rgba(0, 0, 0, .3); display: flex; flex-direction: column; }
   .panel[hidden] { display: none; }
@@ -226,14 +226,14 @@ const index = {
   .panel :global(.ar .th) { width: 40px; height: 26px; border-radius: 2px; overflow: hidden; flex-shrink: 0; background: #fff; box-shadow: inset 0 0 0 1px #dcdcd8; display: grid; place-items: center; color: #6a6a66; }
   .panel :global(.ar .th img) { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
   .panel :global(.ar small) { font-size: 11.5px; color: #8a8a86; white-space: nowrap; }
-  .panel :global(.ar kbd) { font: 500 10.5px Geist, system-ui, sans-serif; color: #8a8a86; padding: 1px 5px; border-radius: 2px; box-shadow: inset 0 0 0 1px #dcdcd8; visibility: hidden; }
+  .panel :global(.ar kbd) { font: 500 10.5px 'Funnel Sans', system-ui, sans-serif; color: #8a8a86; padding: 1px 5px; border-radius: 2px; box-shadow: inset 0 0 0 1px #dcdcd8; visibility: hidden; }
   .panel :global(.ar:hover kbd), .panel :global(.ar.hl kbd), .panel :global(.ar.on kbd) { visibility: visible; }
   .panel :global(.ar:hover), .panel :global(.ar.hl) { background: #f2f2f0; }
   .panel :global(.ar.on) { background: #111; color: #fff; }
   .panel :global(.ar.on small), .panel :global(.ar.on .th) { color: #b2b2ae; }
   .panel :global(.ar.on kbd) { color: #fff; box-shadow: inset 0 0 0 1px #6a6a66; }
   .pfoot { position: sticky; bottom: 0; display: flex; gap: 14px; align-items: center; margin: 6px -6px 0; padding: 9px 14px; border-top: 1px solid #ececea; background: #fafaf8; font-size: 11.5px; color: #8a8a86; }
-  .pfoot kbd { font: 500 10.5px Geist, system-ui, sans-serif; color: #3f3f3f; padding: 1px 5px; margin-right: 3px; border-radius: 2px; background: #fff; box-shadow: inset 0 0 0 1px #dcdcd8; }
+  .pfoot kbd { font: 500 10.5px 'Funnel Sans', system-ui, sans-serif; color: #3f3f3f; padding: 1px 5px; margin-right: 3px; border-radius: 2px; background: #fff; box-shadow: inset 0 0 0 1px #dcdcd8; }
   .pfoot .r { margin-left: auto; }
   .pfoot a { color: #111; font-weight: 500; border-bottom: 1px solid #111; }
   .ans { margin: 2px 2px 8px; padding: 12px 14px; border-radius: 2px; background: #f2f2f0; box-shadow: inset 0 0 0 1px #e2e2de; }

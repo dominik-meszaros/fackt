@@ -75,7 +75,7 @@ const STEPS=[
 const stick=document.getElementById('stick'),sec=document.getElementById("process"),cap=document.getElementById('cap'),capK=document.getElementById('capK'),capH=document.getElementById('capH'),capP=document.getElementById('capP'),dots=[...document.querySelectorAll('#dots i')],head=document.getElementById('head');
 function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
 if(!hasGL()){stick.insertAdjacentHTML('beforeend','<div class="fallback">This preview needs WebGL.</div>');return}
-try{await document.fonts.load('400 200px Newsreader')}catch(e){}
+try{await document.fonts.load('400 200px "Funnel Display"')}catch(e){}
 
 const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<760?1.5:2));r.setClearColor(0x0d0d0c,1);r.useLegacyLights=true;
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;stick.prepend(r.domElement);
@@ -89,7 +89,7 @@ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,120),new THREE.MeshStandar
 floor.rotation.x=-Math.PI/2;floor.position.z=-20;floor.receiveShadow=true;scene.add(floor);
 const world=new THREE.Group(),mirror=new THREE.Group();scene.add(world,mirror);mirror.scale.y=-1;
 
-function numTex(n){const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');g.clearRect(0,0,512,512);g.fillStyle='#f4f3f0';g.font='400 380px Newsreader';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(String(n),256,420);return new THREE.CanvasTexture(c)}
+function numTex(n){const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');g.clearRect(0,0,512,512);g.fillStyle='#f4f3f0';g.font='400 380px "Funnel Display"';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(String(n),256,420);return new THREE.CanvasTexture(c)}
 const gates=[];
 for(let i=0;i<N;i++){
   const z=-i*D;
