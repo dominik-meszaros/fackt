@@ -6,12 +6,15 @@ import { results } from '../../data/results';
 interface Props { variant: string; logos?: number }
 const { variant, logos = 6 } = Astro.props;
 const shown = homeSettings.logos.slice(0, logos);
+const noLogos = shown.length === 0;
 ---
-<section class="pr" aria-label="Clients and results">
+<section class:list={['pr', { nl: noLogos }]} aria-label="Clients and results">
+  {shown.length > 0 && <>
   <span class="t">{homeSettings.logosTitle}</span>
   <ul class="lg">
     {shown.map((l) => <li>{l.logo ? <img src={l.logo} alt={l.name} loading="lazy" /> : l.name}</li>)}
   </ul>
+  </>}
   <div class="res">
     {results.map((r) => (
       <a href={r.href} data-journey={`Home ${variant}: result ${r.value}`} {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
@@ -28,6 +31,7 @@ const shown = homeSettings.logos.slice(0, logos);
   .lg { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 44px; width: min(900px, 100%); }
   .lg li { font-size: 14px; font-weight: 500; color: #a3a3a3; display: flex; align-items: center; min-height: 24px; }
   .lg img { display: block; height: 22px; width: auto; max-width: 128px; object-fit: contain; opacity: .38; }
+  .nl .res { margin-top: 0; }
   .res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: min(960px, 100%); margin-top: 40px; text-align: left; }
   .res a { display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: 4px; background: #fff; color: #111; text-decoration: none; box-shadow: inset 0 0 0 1px #dcdcd8; transition: box-shadow .2s; }
   .res a:hover { box-shadow: inset 0 0 0 1px #111, 3px 3px 0 #111; }
