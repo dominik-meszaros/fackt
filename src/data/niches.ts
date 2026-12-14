@@ -33,6 +33,10 @@ export interface Niche {
   // optional, strategy pages: a staged launch path (shown instead of steps), a contrast table, things to skip, a client spotlight
   path?: { title: string; sub: string; stages: { weeks: string; icon: IconKey; title: string; why: string; decide: string; ship: string; proof?: { label: string; href: string } }[] };
   contrast?: { title: string; sub: string; left: string; right: string; rows: { them: string; us: string }[]; neutral?: boolean };
+  // optional, comparison pages: "Pick them if / Pick us if" right under the hero, a real text table, and honest alternative cards
+  pick?: { them: string; themItems: string[]; us: string; usItems: string[] };
+  table?: { title: string; sub: string; cols: string[]; rows: string[][]; note?: string };
+  alts?: { title: string; sub: string; items: { name: string; href?: string; kind: string; price: string; best: string; watch: string; us?: boolean }[] };
   skip?: { title: string; sub: string; items: { icon: IconKey; title: string; text: string }[] };
   spotlight?: { name: string; meta: string; title: string; text: string; image?: string; href?: string };
   price: { title: string; text: string };
@@ -617,6 +621,141 @@ export const niches: Niche[] = [
     endTitle: "Let's look at your product together.",
   },
   // Comparisons: honest guides to the choice a founder makes before hiring anyone.
+  {
+    slug: 'fackt-vs-designjoy',
+    seoTitle: 'Fackt vs Designjoy: Which Design Partner Fits Your SaaS | Fackt',
+    seoDescription: 'Fackt vs Designjoy, compared honestly: price, turnaround, scope and who each one is for. Pick Designjoy for a queue of tasks, Fackt for a growth problem.',
+    crumb: [{ label: 'Compare', href: '/compare' }],
+    current: 'Fackt vs Designjoy',
+    h1: 'Fackt vs Designjoy',
+    lede: 'Pick Designjoy for a steady queue of design tasks at a lower monthly price. Pick Fackt when the goal is a number, like signups or activation, and you want the people who find the problem to design the fix.',
+    hero: { work: 'firecut', caption: 'FireCut, redesigned from 100 cancellation reasons' },
+    logos: ['Algrow', 'FireCut', 'Communi', 'ViewMax', 'ClickUp'],
+    results: [
+      { value: '$4,995', label: 'a month for Designjoy, one request at a time, about 48 hours each', source: 'designjoy.co', href: 'https://www.designjoy.co/' },
+      { value: '$6,900', label: 'a month for Fackt, one request at a time, 24 hour turnaround, or fixed projects from $5,000', source: 'Fackt pricing', href: '/services' },
+      { value: '4.96/5', label: 'average rating from Fackt clients on Contra', source: 'Contra reviews', href: 'https://contra.com/dominik_meszaros_bpbjfgt0' },
+    ],
+    pick: {
+      them: 'Designjoy',
+      themItems: [
+        'You have a steady queue of mixed tasks: ads, decks, social posts, logos, pages',
+        'Price matters most: it is about $1,900 a month less than our monthly plan',
+        'You already know what to ask for and are happy to write the briefs',
+        'You want to try it for a week, with 75% back if it does not fit',
+      ],
+      us: 'Fackt',
+      usItems: [
+        'You want a fixed project with one price and a deadline, from $5,000, not only a subscription',
+        'You want someone to find where users drop off first, with a free audit before you pay',
+        'The work is your SaaS product and its website: onboarding, dashboards, paywalls, landing pages',
+        'You want the site to get found too: SEO and AEO from the same team',
+        'You want each request back in 24 hours instead of about 48',
+      ],
+    },
+    table: {
+      title: 'Fackt vs Designjoy, line by line',
+      sub: 'Prices and terms as each studio lists them.',
+      cols: ['', 'Designjoy', 'Fackt'],
+      rows: [
+        ['Monthly price', '$4,995 a month (listed down from $5,995)', '$6,900 a month'],
+        ['Fixed project', 'Subscription only, pause when you are done', 'From $5,000, 2 to 6 weeks, scope agreed up front'],
+        ['Turnaround', 'One request at a time, about 48 hours on average', 'One request at a time, 24 hours'],
+        ['Before you pay', 'Try it for a week, 75% back if it does not fit', 'Free audit: a video walkthrough and a list of fixes in 2 days'],
+        ['What it covers', 'Almost anything: logos, ads, decks, print, apps, Webflow sites', 'SaaS and AI products: product design, websites, brand, motion, SEO and AEO'],
+        ['Starting point', 'Your brief', 'Your numbers: where users drop off, then the brief'],
+        ['How you work together', 'Trello board, up to 2 users', 'Slack channel and weekly check-ins'],
+        ['Website builds', 'Webflow', 'Framer, Webflow or code'],
+      ],
+      note: 'Designjoy details from designjoy.co, checked December 2026. Prices change, so check their site before you decide.',
+    },
+    casesTitle: 'Growth problems we took on',
+    cases: [
+      { work: 'firecut', line: '100 cancellation reasons read and tagged before a single screen was drawn' },
+      { work: 'tradox', line: 'One fixed project: a new page that tripled conversion' },
+      { work: 'communi', line: 'From discovery to developer handoff in seven weeks' },
+    ],
+    stepsTitle: 'How to decide in ten minutes',
+    steps: [
+      { when: 'Step 1', title: 'Write down the goal', text: 'A list of deliverables points to Designjoy. A number you want to move points to us.' },
+      { when: 'Step 2', title: 'Count the tasks', text: 'Many small, varied tasks every week suit a subscription.' },
+      { when: 'Step 3', title: 'Check the deadline', text: 'A launch or redesign with a date suits a fixed project.' },
+      { when: 'Step 4', title: 'Get a second opinion', text: 'Send us your product. The free audit tells you what to fix, whoever does it.', icon: 'launch' },
+    ],
+    price: { title: 'Projects from $5,000, monthly at $6,900', text: 'Or start with a free audit: a video walkthrough and a written list of fixes, ordered by impact.' },
+    faqTitle: 'Fackt vs Designjoy, answered',
+    faq: [
+      { q: 'Is Fackt a Designjoy alternative?', a: 'Yes, for SaaS and AI products. Both work one request at a time on a monthly plan. Fackt also offers fixed projects from $5,000 and starts from your product data, while Designjoy covers a wider range of design tasks at a lower monthly price.' },
+      { q: 'Is Designjoy cheaper than Fackt?', a: 'Per month, yes: Designjoy lists $4,995 a month and Fackt $6,900. For one clear change, a Fackt project from $5,000 can cost less than two months of any subscription.' },
+      { q: 'Which is faster?', a: 'Designjoy says it delivers in about 48 hours on average. Fackt turns requests around in 24 hours. Both work on one request at a time.' },
+      { q: 'Can Designjoy do SaaS product design?', a: 'Yes, its list includes UI and UX, mobile apps and MVP builds. Fackt only does SaaS and AI products, websites and brands, and adds SEO and AEO work on the site.' },
+    ],
+    note: { slug: 'design-agency-vs-freelancer-vs-in-house', title: 'Design agency vs freelancer vs in-house', text: 'The wider comparison, and what each one costs you in time.' },
+    endTitle: 'Not sure which fits? Ask us.',
+  },
+  {
+    slug: 'designjoy-alternatives',
+    seoTitle: 'Designjoy Alternatives for SaaS Teams (2026) | Fackt',
+    seoDescription: 'The best Designjoy alternatives for SaaS and AI startups: Eleken, Fackt, a freelancer or your first in-house designer. Prices, minimums and who each fits.',
+    crumb: [{ label: 'Compare', href: '/compare' }],
+    current: 'Designjoy alternatives',
+    h1: 'Designjoy alternatives for SaaS teams',
+    lede: 'The closest alternatives are Eleken for a dedicated SaaS designer, Fackt for a fixed growth project or a faster monthly plan, a freelancer for one clear task, or your first in-house designer. Which one fits depends on whether you need tasks done or a problem solved.',
+    hero: { work: 'communi', caption: 'Communi, from discovery to handoff in seven weeks', image: '/uploads/communi-desktop.webp' },
+    logos: ['Algrow', 'FireCut', 'Communi', 'ViewMax', 'ClickUp'],
+    results: [
+      { value: '$4,599', label: 'a month for a part-time dedicated designer at Eleken, 2 month minimum', source: 'eleken.co', href: 'https://www.eleken.co/pricing' },
+      { value: '$4,995', label: 'a month for Designjoy, one request at a time', source: 'designjoy.co', href: 'https://www.designjoy.co/' },
+      { value: '$5,000', label: 'where a fixed Fackt project starts, for 2 to 6 weeks of work', source: 'Fackt pricing', href: '/services' },
+    ],
+    alts: {
+      title: 'Five options, honestly',
+      sub: 'Including staying where you are. Prices as each one lists them.',
+      items: [
+        { name: 'Eleken', href: 'https://www.eleken.co/', kind: 'SaaS design agency, dedicated designer', price: '$4,599 a month part-time, $6,599 full-time, $11,999 for two designers', best: 'Product teams that want one designer embedded in the team for months, with a head of design behind them.', watch: 'A 2 month minimum contract, so it is a commitment for a single small change.' },
+        { name: 'Fackt', kind: 'SaaS design and growth studio (that is us)', price: 'Projects from $5,000, or $6,900 a month', best: 'A specific growth problem with a deadline: activation, churn, signups. We start from your data, with a free audit first.', watch: 'A small studio and one active request at a time on the monthly plan, so it is not built for high-volume marketing design.', us: true },
+        { name: 'A freelancer', kind: 'Contra, Upwork, Dribbble or a referral', price: 'Varies widely, usually hourly or per project', best: 'One clear task with a clear brief, like a single landing page or a set of screens.', watch: 'You manage the brief, the schedule and quality yourself, and availability can change mid-project.' },
+        { name: 'Your first in-house designer', kind: 'A hire on your team', price: 'A full salary, plus tools and hiring time', best: 'When design fills most of every week and depends on knowing your product and data day to day.', watch: 'Hiring usually takes weeks to months, and one person rarely covers brand, web and product at once.' },
+        { name: 'Stay with Designjoy', href: 'https://www.designjoy.co/', kind: 'Design subscription', price: '$4,995 a month, pause or cancel any time', best: 'A steady queue of mixed tasks across brand, marketing and product, at a predictable price.', watch: 'Work starts from your brief, so it helps to know what to ask for.' },
+      ],
+    },
+    table: {
+      title: 'The options side by side',
+      sub: 'Prices and terms as each one lists them, checked December 2026.',
+      cols: ['', 'How it works', 'Price', 'Minimum', 'Best for'],
+      rows: [
+        ['Designjoy', 'Subscription, one request at a time', '$4,995 a month', 'None, pause any time', 'Mixed design tasks'],
+        ['Eleken', 'Dedicated designer, part or full time', 'From $4,599 a month', '2 months', 'An embedded product designer'],
+        ['Fackt', 'Fixed project or monthly, one request at a time', 'From $5,000, or $6,900 a month', 'None', 'SaaS growth problems with a deadline'],
+        ['Freelancer', 'Hourly or per project', 'Varies', 'Per agreement', 'One clear task'],
+        ['In-house designer', 'A hire on your team', 'A full salary', 'A hire', 'Design every day'],
+      ],
+      note: 'Competitor details from their own pricing pages. Prices change, so check before you decide.',
+    },
+    casesTitle: 'What a growth project looks like',
+    cases: [
+      { work: 'firecut', line: '100 cancellation reasons read and tagged, then redesigned' },
+      { work: 'tradox', line: 'One fixed project: a new page that tripled conversion' },
+      { work: 'engain', line: 'Designed end to end as a project, then grown page by page' },
+    ],
+    stepsTitle: 'How to choose',
+    steps: [
+      { when: 'Step 1', title: 'Tasks or a problem?', text: 'A list of tasks suits a subscription. A number to move suits a project.' },
+      { when: 'Step 2', title: 'How much work a week?', text: 'Most of every week points to a dedicated or in-house designer.' },
+      { when: 'Step 3', title: 'How long can you commit?', text: 'Check minimum contracts before you sign.' },
+      { when: 'Step 4', title: 'Start small', text: 'A free audit or a one week trial tells you more than any sales call.', icon: 'launch' },
+    ],
+    price: { title: 'Projects from $5,000, monthly at $6,900', text: 'Or start with a free audit: a video walkthrough and a written list of fixes, ordered by impact.' },
+    faqTitle: 'Designjoy alternatives, answered',
+    faq: [
+      { q: 'What is the best alternative to Designjoy?', a: 'It depends on the job. For a dedicated SaaS designer, Eleken. For a fixed growth project or 24 hour turnaround on SaaS work, Fackt. For one clear task, a freelancer. For design every day, an in-house hire.' },
+      { q: 'Is there a cheaper alternative to Designjoy?', a: 'Eleken lists a part-time designer from $4,599 a month, with a 2 month minimum. A freelancer can cost less for a single task. For one change, a fixed project can cost less than several months of any subscription.' },
+      { q: 'Which Designjoy alternative is best for SaaS?', a: 'Studios that focus on SaaS, like Eleken or Fackt, know onboarding, dashboards and pricing pages from many products, so they need less briefing on the product side.' },
+      { q: 'Can I try before committing?', a: 'Designjoy offers 75% back after a week. Eleken offers a 3 day trial. Fackt offers a free audit of your product or site before you pay anything.' },
+    ],
+    note: { slug: 'design-agency-vs-freelancer-vs-in-house', title: 'Design agency vs freelancer vs in-house', text: 'The wider comparison, and what each one costs you in time.' },
+    endTitle: 'Want a second opinion first?',
+  },
   {
     slug: 'design-agency-vs-design-subscription',
     seoTitle: 'Design Agency vs Design Subscription: Which to Pick | Fackt',

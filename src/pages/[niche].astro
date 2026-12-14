@@ -71,6 +71,42 @@ const ld = [
         </div>
       </section>
 
+      {n.pick && (
+        <section class="wrap sec">
+          <SecHead icon="design" eyebrow="Short answer" title="Which one should you pick?" sub="Both are good at different things. Here is when each one wins." />
+          <div class="pick">
+            <div><h3>Pick {n.pick.them} if</h3><ul>{n.pick.themItems.map((t) => <li>{t}</li>)}</ul></div>
+            <div class="us"><h3>Pick {n.pick.us} if</h3><ul>{n.pick.usItems.map((t) => <li>{t}</li>)}</ul></div>
+          </div>
+        </section>
+      )}
+
+      {n.alts && (
+        <section class="wrap sec">
+          <SecHead icon="design" eyebrow="The options" title={n.alts.title} sub={n.alts.sub} />
+          <ol class="alts">
+            {n.alts.items.map((a, i) => (
+              <li class:list={{ us: a.us }}>
+                <div class="ah"><i>{String(i + 1).padStart(2, '0')}</i><h3>{a.href ? <a href={a.href} {...ext(a.href)}>{a.name}</a> : a.name}</h3><span>{a.kind}</span></div>
+                <p class="ap">{a.price}</p>
+                <dl><dt>Best for</dt><dd>{a.best}</dd><dt>Watch out for</dt><dd>{a.watch}</dd></dl>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {n.table && (
+        <section class="wrap sec">
+          <SecHead icon="pricing" eyebrow="Side by side" title={n.table.title} sub={n.table.sub} />
+          <div class="tbl"><table>
+            <thead><tr>{n.table.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+            <tbody>{n.table.rows.map((r) => <tr>{r.map((c, j) => j === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody>
+          </table></div>
+          {n.table.note && <p class="tnote">{n.table.note}</p>}
+        </section>
+      )}
+
       {(n.teardown || n.fixes || n.path || n.local) && <section class="wrap sec">
         {n.teardown ? (
           <>
@@ -251,10 +287,36 @@ const ld = [
   .rel b { display: block; font-weight: 500; font-size: 14.5px; }
   .rel span { font-size: 13px; color: #8a8a86; }
   .rel em { margin-left: auto; font-style: normal; font-size: 13px; border-bottom: 1px solid #111; white-space: nowrap; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; text-align: left; }
+  .pick > div { padding: 24px; border-radius: 4px; box-shadow: inset 0 0 0 1px #dcdcd8; }
+  .pick .us { background: #111; color: #fff; box-shadow: 4px 4px 0 #c8c8c4; }
+  .pick h3 { margin: 0; font-family: var(--m-serif); font-weight: 400; font-size: 24px; }
+  .pick ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  .pick li { position: relative; padding-left: 22px; font-size: 14.5px; line-height: 1.45; color: #3f3f3f; }
+  .pick .us li { color: #d5d5d0; }
+  .pick li::before { content: ''; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 1px; background: currentColor; opacity: .5; }
+  .alts { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 12px; text-align: left; }
+  .alts li { display: grid; grid-template-columns: 1.1fr .9fr 1.6fr; gap: 20px; align-items: start; padding: 20px 22px; border-radius: 4px; box-shadow: inset 0 0 0 1px #dcdcd8; }
+  .alts li.us { box-shadow: inset 0 0 0 1.5px #111, 3px 3px 0 #111; }
+  .ah i { font-style: normal; font-size: 12px; color: #8a8a86; }
+  .ah h3 { margin: 4px 0 0; font-family: var(--m-serif); font-weight: 400; font-size: 24px; line-height: 1.1; }
+  .ah h3 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .ah span { display: block; margin-top: 4px; font-size: 13px; color: #6a6a66; }
+  .ap { margin: 0; font-size: 14.5px; font-weight: 500; }
+  .alts dl { margin: 0; display: grid; gap: 4px; font-size: 14px; }
+  .alts dt { font-size: 12px; color: #8a8a86; } .alts dd { margin: 0 0 6px; color: #3f3f3f; }
+  .tbl { margin-top: 32px; overflow-x: auto; border-radius: 4px; box-shadow: inset 0 0 0 1px #dcdcd8; }
+  .tbl table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; font-size: 14px; }
+  .tbl th, .tbl td { padding: 14px 16px; border-bottom: 1px solid #ececea; vertical-align: top; }
+  .tbl thead th { font-weight: 500; font-size: 13px; color: #6a6a66; background: #f6f6f4; }
+  .tbl tbody th { font-weight: 500; color: #111; width: 26%; }
+  .tbl td { color: #3f3f3f; }
+  .tbl tr:last-child th, .tbl tr:last-child td { border-bottom: 0; }
+  .tnote { margin: 12px 0 0; font-size: 12.5px; color: #8a8a86; text-align: left; }
   .end { margin-top: 96px; padding: 56px 0 72px; text-align: center; }
   .end p { margin: 10px 0 0; color: #6a6a66; }
   .end .ct { justify-content: center; }
-  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 28px; } .fix, .cases { grid-template-columns: 1fr; } .cases .big { grid-row: auto; } .cases .big .im { height: 220px; } .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) { .pick, .alts li { grid-template-columns: 1fr; } .alts li { gap: 10px; } .hero { grid-template-columns: 1fr; gap: 28px; } .fix, .cases { grid-template-columns: 1fr; } .cases .big { grid-row: auto; } .cases .big .im { height: 220px; } .steps { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 720px) {
     .crumb { padding-top: 24px; }
     h1 { font-size: 36px; } .lede { font-size: 15px; }
