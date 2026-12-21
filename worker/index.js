@@ -95,7 +95,7 @@ export default {
     if (pathname === '/api/auth') return auth.onRequest(ctxApi);
     if (pathname === '/api/callback') return callback.onRequest(ctxApi);
     if (pathname === '/api/form') {
-      return request.method === 'POST' ? form.onRequestPost(ctxApi) : new Response('Method not allowed', { status: 405 });
+      return request.method === 'POST' ? form.onRequestPost(ctxApi) : new Response('Method not allowed', { status: 405, headers: { allow: 'POST', 'x-robots-tag': 'noindex' } });
     }
     // The CMS (public/admin/index.html) is a folder page: it must live at /admin/ so it finds its config.yml.
     // Keep it out of the trailing slash and .html rules below, which would bounce /admin and /admin/ forever.

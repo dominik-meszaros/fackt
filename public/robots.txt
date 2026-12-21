@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://fackt.io/sitemap.xml
 
@@ -8,15 +9,19 @@ Sitemap: https://fackt.io/sitemap.xml
 User-agent: GPTBot
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin
+Disallow: /api/
